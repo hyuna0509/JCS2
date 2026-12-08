@@ -57,21 +57,12 @@
   <div class="head"><div class="kicker">3 Years · 4 Projects · MPSoC</div><h2 data-nav="Selected work">Projects that connect hardware, logic and systems</h2><p class="sub">카드를 선택하면 프로젝트별 상세 페이지로 이동합니다. “Concept study”는 설계 사고를 보여주기 위한 가상 예시이며 실제 수행 프로젝트가 아닙니다.</p></div>
   <div class="grid g3">
       <a class="card has-thumb" href="rp-wqc.html">
-        <div class="thumb"><div class="tterm"><pre class="tcode" aria-hidden="true"><i class="k">module</i> <i class="f">spi_ctrl</i> #(
-    .<i class="n">CLK_HZ</i>(<i class="s">100_000_000</i>)
-) (
-    <i class="k">input</i>  <i class="k">wire</i>        sclk,
-    <i class="k">output</i> <i class="k">reg</i>  [<i class="s">7</i>:<i class="s">0</i>] rx_data
-);<span class="tcur">▍</span></pre></div></div>
+        <div class="thumb"><div class="hexes" aria-hidden="true"><span class="hx core" style="--x:0px;--y:0px;--d:0">PS·PL</span><span class="hx" style="--x:50px;--y:0px;--d:1">SPI</span><span class="hx" style="--x:25px;--y:42px;--d:2">UART</span><span class="hx" style="--x:-25px;--y:42px;--d:3">ADC</span><span class="hx" style="--x:-50px;--y:0px;--d:4">DAC</span><span class="hx" style="--x:-25px;--y:-42px;--d:5">AXI</span><span class="hx" style="--x:25px;--y:-42px;--d:6">CDC</span></div></div>
         <span class="label">Selected Project 01 · 2025.04 – 진행 중</span>
         <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open rp_wqc</div><h3 style="font-size:22px;letter-spacing:-.01em">RP_WQC</h3><p style="margin-top:6px">FPGA-based Interface &amp; Control System. MPSoC 설정, PS–PL 연동, SPI·UART·ADC·DAC 인터페이스, 제어 로직, 시뮬레이션, CDC, 레지스터 기반 디버깅.</p></div>
         <span class="go">Case study →</span></a>
       <a class="card has-thumb" href="uav-sjs.html">
-        <div class="thumb"><div class="tterm"><pre class="tcode" aria-hidden="true"><i class="k">proc</i> <i class="f">hw_test</i> {board} {
-    <i class="n">open_hw_target</i> $board
-    <i class="n">run_hw_ila</i>  <i class="s">"ila_0"</i>
-    <i class="n">capture</i>     <i class="s">"scope"</i> <i class="s">"spectrum"</i>
-}<span class="tcur">▍</span></pre></div></div>
+        <div class="thumb"><div class="cmdwrap" aria-hidden="true"><div class="cmdpill"><span class="f">hw_test</span><span class="n">.run()</span><span class="tcur">▍</span></div><div class="cmdout">scope · spectrum · thermal</div></div></div>
         <span class="label">Selected Project 02 · 2024.04 – 2026.01</span>
         <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open uav_sjs</div><h3 style="font-size:22px;letter-spacing:-.01em">UAV_SJS</h3><p style="margin-top:6px">Hardware Testing &amp; System Verification. 계측, 환경시험, 시험 문서.</p></div>
         <span class="go">Open →</span></a>
@@ -85,40 +76,28 @@
         <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open block3_trb_sc</div><h3 style="font-size:22px;letter-spacing:-.01em">BLOCK3_TRB_SC</h3><p style="margin-top:6px">Test Equipment Architecture Analysis. 시험장비 구조 및 데이터 흐름 분석.</p></div>
         <span class="go">Open →</span></a>
       <a class="card has-thumb" href="mojave-stol.html">
-        <div class="thumb"><div class="tterm"><pre class="tcode" aria-hidden="true"><i class="m">// board A &lt;-&gt; board B</i>
-<i class="f">uart_tx</i> #(.<i class="n">BAUD</i>(<i class="s">115200</i>)) u_tx (
-    .<i class="n">clk</i>  (clk_100),
-    .<i class="n">data</i> (tx_byte),
-    .<i class="n">done</i> (tx_done)
-);<span class="tcur">▍</span></pre></div></div>
+        <div class="thumb"><div class="cells" style="--cols:14" aria-hidden="true"><i class="cl" style="--d:0.0"></i><i class="cl" style="--d:1.0"></i><i class="cl" style="--d:2.0"></i><i class="cl" style="--d:3.0"></i><i class="cl" style="--d:4.0"></i><i class="cl" style="--d:5.0"></i><i class="cl" style="--d:6.0"></i><i class="cl" style="--d:7.0"></i><i class="cl" style="--d:8.0"></i><i class="cl" style="--d:9.0"></i><i class="cl" style="--d:10.0"></i><i class="cl" style="--d:11.0"></i><i class="cl" style="--d:12.0"></i><i class="cl" style="--d:13.0"></i><i class="cl" style="--d:0.6"></i><i class="cl" style="--d:1.6"></i><i class="cl b" style="--d:2.6"></i><i class="cl b" style="--d:3.6"></i><i class="cl" style="--d:4.6"></i><i class="cl" style="--d:5.6"></i><i class="cl" style="--d:6.6"></i><i class="cl" style="--d:7.6"></i><i class="cl" style="--d:8.6"></i><i class="cl" style="--d:9.6"></i><i class="cl" style="--d:10.6"></i><i class="cl" style="--d:11.6"></i><i class="cl" style="--d:12.6"></i><i class="cl" style="--d:13.6"></i><i class="cl" style="--d:1.2"></i><i class="cl" style="--d:2.2"></i><i class="cl" style="--d:3.2"></i><i class="cl" style="--d:4.2"></i><i class="cl" style="--d:5.2"></i><i class="cl" style="--d:6.2"></i><i class="cl b" style="--d:7.2"></i><i class="cl" style="--d:8.2"></i><i class="cl" style="--d:9.2"></i><i class="cl" style="--d:10.2"></i><i class="cl" style="--d:11.2"></i><i class="cl" style="--d:12.2"></i><i class="cl" style="--d:13.2"></i><i class="cl" style="--d:14.2"></i><i class="cl" style="--d:1.8"></i><i class="cl" style="--d:2.8"></i><i class="cl" style="--d:3.8"></i><i class="cl" style="--d:4.8"></i><i class="cl" style="--d:5.8"></i><i class="cl" style="--d:6.8"></i><i class="cl" style="--d:7.8"></i><i class="cl" style="--d:8.8"></i><i class="cl" style="--d:9.8"></i><i class="cl" style="--d:10.8"></i><i class="cl" style="--d:11.8"></i><i class="cl" style="--d:12.8"></i><i class="cl" style="--d:13.8"></i><i class="cl" style="--d:14.8"></i><i class="cl" style="--d:2.4"></i><i class="cl" style="--d:3.4"></i><i class="cl" style="--d:4.4"></i><i class="cl" style="--d:5.4"></i><i class="cl" style="--d:6.4"></i><i class="cl" style="--d:7.4"></i><i class="cl" style="--d:8.4"></i><i class="cl" style="--d:9.4"></i><i class="cl" style="--d:10.4"></i><i class="cl b" style="--d:11.4"></i><i class="cl b" style="--d:12.4"></i><i class="cl" style="--d:13.4"></i><i class="cl" style="--d:14.4"></i><i class="cl" style="--d:15.4"></i><i class="cl" style="--d:3.0"></i><i class="cl" style="--d:4.0"></i><i class="cl" style="--d:5.0"></i><i class="cl" style="--d:6.0"></i><i class="cl" style="--d:7.0"></i><i class="cl" style="--d:8.0"></i><i class="cl" style="--d:9.0"></i><i class="cl" style="--d:10.0"></i><i class="cl" style="--d:11.0"></i><i class="cl" style="--d:12.0"></i><i class="cl" style="--d:13.0"></i><i class="cl" style="--d:14.0"></i><i class="cl" style="--d:15.0"></i><i class="cl" style="--d:16.0"></i></div></div>
         <span class="label">Additional Project 02 · 2026.06 – 진행 중</span>
         <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open mojave_stol</div><h3 style="font-size:22px;letter-spacing:-.01em">MOJAVE_STOL</h3><p style="margin-top:6px">Multi-board Integration &amp; Bring-up. 제어보드 연동 및 Bring-up.</p></div>
         <span class="go">Open →</span></a>
       <a class="card has-thumb" href="about.html">
-        <div class="thumb"><div class="tterm"><pre class="tcode" aria-hidden="true"><i class="k">const</i> <i class="f">engineer</i> = {
-    name:  <i class="s">"Choi Jong Seop"</i>,
-    focus: [<i class="s">"FPGA"</i>, <i class="s">"SoC"</i>, <i class="s">"RTL"</i>],
-    from:  <i class="s">"defense"</i>,
-    to:    <i class="s">"space"</i>,
-};<span class="tcur">▍</span></pre></div></div>
+        <div class="thumb"><div class="cmdwrap" aria-hidden="true"><div class="cmdpill"><span class="f">whoami</span><span class="n"></span><span class="tcur">▍</span></div><div class="cmdout">choi_jong_seop — fpga / soc / rtl</div></div></div>
         <span class="label">About</span>
         <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ whoami</div><h3 style="font-size:22px;letter-spacing:-.01em">Profile &amp; Expertise</h3><p style="margin-top:6px">자기소개, 자격사항, 연수활동, 기술 역량, 경력 타임라인.</p></div>
         <span class="go">Open →</span></a>
       <a class="card has-thumb concept" href="concept-pipeline.html">
-        <div class="thumb"><div class="tterm"><pre class="tcode" aria-hidden="true"><i class="k">assign</i> <i class="f">in_ready</i> = !reg_valid
-                || out_ready;
-<i class="k">always_ff</i> @(<i class="k">posedge</i> clk)
-    <i class="k">if</i> (in_valid &amp;&amp; in_ready)
-        reg_data &lt;= in_data;<span class="tcur">▍</span></pre></div></div>
+        <div class="thumb"><svg class="wave" viewBox="0 0 240 110" aria-hidden="true">
+<g class="wl"><text x="0" y="18">clk</text><text x="0" y="48">valid</text><text x="0" y="78">ready</text><text x="0" y="104">data</text></g>
+<path pathLength="1" d="M44 22h12V8h12v14h12V8h12v14h12V8h12v14h12V8h12v14h12V8h12v14h12V8h12v14h12V8h8"/>
+<path pathLength="1" d="M44 52h24V38h96v14h68"/>
+<path pathLength="1" class="r" d="M44 68h48v14h24V68h116"/>
+<path pathLength="1" d="M44 98h24l4-6h44l4 6 4-6h44l4 6h56"/>
+</svg></div>
         <span class="label">Concept study 01 · 가상 예시</span>
         <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open concept/pipeline</div><h3 style="font-size:22px;letter-spacing:-.01em">Digital Signal Pipeline</h3><p style="margin-top:6px">ready/valid 핸드셰이크로 출력 정지 중에도 데이터 순서를 유지하는 RTL 파이프라인.</p></div>
         <span class="go">Open →</span></a>
       <a class="card has-thumb concept" href="concept-sensor.html">
-        <div class="thumb"><div class="tterm"><pre class="tcode" aria-hidden="true"><i class="m">// round-robin arbiter</i>
-<i class="k">always_ff</i> @(<i class="k">posedge</i> clk)
-    <i class="k">if</i> (grant_ok)
-        ptr &lt;= ptr + <i class="s">2'd1</i>;
-<i class="k">assign</i> <i class="f">grant</i> = <i class="n">rr_pick</i>(req, ptr);<span class="tcur">▍</span></pre></div></div>
+        <div class="thumb"><div class="rr" aria-hidden="true"><div class="chs"><span class="hx sm" style="--d:0">CH0</span><span class="hx sm" style="--d:1">CH1</span><span class="hx sm" style="--d:2">CH2</span><span class="hx sm" style="--d:3">CH3</span></div><i class="arr">→</i><div class="fifo"><b></b><b></b><b></b><b></b><span>FIFO</span></div></div></div>
         <span class="label">Concept study 02 · 가상 예시</span>
         <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open concept/sensor</div><h3 style="font-size:22px;letter-spacing:-.01em">Multi-Channel Sensor Capture</h3><p style="margin-top:6px">라운드 로빈과 채널 태그로 여러 입력을 하나의 샘플 스트림으로 정렬.</p></div>
         <span class="go">Open →</span></a>
@@ -132,11 +111,7 @@
         <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open concept/axis-dma</div><h3 style="font-size:22px;letter-spacing:-.01em">AXI-Stream DMA Bridge</h3><p style="margin-top:6px">스트림과 메모리 사이 속도 차이를 FIFO와 역압력으로 흡수.</p></div>
         <span class="go">Open →</span></a>
       <a class="card has-thumb concept" href="concept-telemetry.html">
-        <div class="thumb"><div class="tterm"><pre class="tcode" aria-hidden="true"><i class="k">case</i> (state)
-    <i class="f">IDLE</i>:   <i class="k">if</i> (sof) state &lt;= <i class="f">HDR</i>;
-    <i class="f">HDR</i>:    state &lt;= <i class="f">PAYLOAD</i>;
-    <i class="f">CHECK</i>:  err &lt;= (crc != <i class="s">0</i>);
-<i class="k">endcase</i><span class="tcur">▍</span></pre></div></div>
+        <div class="thumb"><div class="pkt" aria-hidden="true"><span style="--d:0">HDR</span><span class="pl" style="--d:1">PAYLOAD</span><span style="--d:2">LEN</span><span class="crc" style="--d:3">CRC16</span></div></div>
         <span class="label">Concept study 04 · 가상 예시</span>
         <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open concept/telemetry</div><h3 style="font-size:22px;letter-spacing:-.01em">Telemetry Packet Controller</h3><p style="margin-top:6px">FSM 프레이밍과 CRC-16 검사로 오류 프레임을 구분.</p></div>
         <span class="go">Open →</span></a>

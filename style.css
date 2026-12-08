@@ -227,3 +227,55 @@ a.card:hover .tcode .c,a.card:focus-visible .tcode .c{opacity:1;color:inherit;tr
 a.card:hover .tcur,a.card:focus-visible .tcur{opacity:1;animation:blink 1s steps(1) infinite}
 @media (hover:none){.tcode .c{opacity:1;color:inherit}}
 @media (prefers-reduced-motion:reduce){a.card:hover .tcode .c{transition-delay:0s}a.card:hover .tcur{animation:none}}
+
+/* per-card thumbnail variants (hover = lime wave) */
+.thumb{position:relative;overflow:hidden}
+.hx{position:absolute;left:50%;top:50%;width:44px;height:50px;margin:-25px 0 0 -22px;transform:translate(var(--x,0),var(--y,0));
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:rgba(255,255,255,.1);display:grid;place-items:center;
+  font:500 9px var(--mono);color:#8b9089;transition:background .25s,color .25s}
+.hx::before{content:"";position:absolute;inset:1px;clip-path:inherit;background:#0e100e;z-index:-1}
+.hx{isolation:isolate}
+.hx.core{background:rgba(127,238,100,.55);color:var(--lime)}
+.hexes{position:absolute;inset:0}
+a.card:hover .hx,a.card:focus-visible .hx{background:var(--lime);color:#e3e5e1;transition-delay:calc(var(--d)*70ms)}
+a.card:hover .hx::before{background:#122010}
+
+.cmdwrap{display:grid;justify-items:center;gap:12px}
+.cmdpill{position:relative;font:500 15px var(--mono);background:#0e100e;border:1px solid var(--line2);border-radius:10px;padding:12px 18px;color:#e3e5e1}
+.cmdpill .f{color:var(--lime)}.cmdpill .n{color:#e3e5e1}
+.cmdpill::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--lime);opacity:0}
+.cmdout{font:400 10px var(--mono);color:#8b9089;opacity:0;transform:translateY(-4px);transition:opacity .3s .15s,transform .3s .15s}
+a.card:hover .cmdpill::after,a.card:focus-visible .cmdpill::after{animation:pulse 1.4s ease-out infinite}
+a.card:hover .cmdout,a.card:focus-visible .cmdout{opacity:1;transform:none}
+@keyframes pulse{0%{opacity:.9;inset:-1px}100%{opacity:0;inset:-9px}}
+
+.cells{position:absolute;inset:14px;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:4px;align-content:center}
+.cl{aspect-ratio:1;border-radius:2px;background:rgba(255,255,255,.06);transition:background .3s}
+.cl.b{background:rgba(127,238,100,.45)}
+a.card:hover .cl,a.card:focus-visible .cl{background:rgba(127,238,100,.75);transition-delay:calc(var(--d)*35ms)}
+
+.thumb svg.wave{width:86%;height:auto}
+.thumb .wave text{font:400 9px var(--mono);fill:#8b9089;stroke:none}
+.wave path{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:0}
+a.card:hover .wave path,a.card:focus-visible .wave path{stroke:var(--lime);animation:draw 1.1s ease-out}
+a.card:hover .wave path.r{stroke:#fb7455}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+.pkt{display:flex;width:84%;height:44px;gap:4px}
+.pkt span{flex:1;display:grid;place-items:center;font:500 10px var(--mono);color:#8b9089;border:1px solid var(--line2);border-radius:6px;background:#0e100e;transition:all .25s}
+.pkt .pl{flex:3}
+a.card:hover .pkt span,a.card:focus-visible .pkt span{color:var(--lime);border-color:rgba(127,238,100,.6);background:#122010;transition-delay:calc(var(--d)*120ms)}
+a.card:hover .pkt .crc{color:#fb7455;border-color:rgba(251,116,85,.6);background:#201310}
+
+.rr{display:flex;align-items:center;gap:14px}
+.chs{display:grid;grid-template-columns:repeat(2,36px);gap:4px 6px}
+.hx.sm{position:relative;left:auto;top:auto;margin:0;transform:none;width:36px;height:40px}
+.rr .arr{font-style:normal;color:var(--lime);font-family:var(--mono)}
+.fifo{display:grid;gap:3px;justify-items:center;font:500 9px var(--mono);color:#8b9089}
+.fifo b{width:54px;height:12px;border:1px solid var(--line2);border-radius:3px;background:#0e100e}
+a.card:hover .chs .hx{animation:rr 1.6s steps(1) infinite;animation-delay:calc(var(--d)*400ms);transition:none}
+@keyframes rr{0%{background:var(--lime);color:#e3e5e1}25%,100%{background:rgba(255,255,255,.1);color:#8b9089}}
+a.card:hover .fifo b{border-color:rgba(127,238,100,.5)}
+
+@media (prefers-reduced-motion:reduce){a.card:hover .cmdpill::after,a.card:hover .wave path,a.card:hover .chs .hx{animation:none}
+  a.card:hover .hx,a.card:hover .cl,a.card:hover .pkt span{transition-delay:0s}}

@@ -279,3 +279,18 @@ a.card:hover .fifo b{border-color:rgba(127,238,100,.5)}
 
 @media (prefers-reduced-motion:reduce){a.card:hover .cmdpill::after,a.card:hover .wave path,a.card:hover .chs .hx{animation:none}
   a.card:hover .hx,a.card:hover .cl,a.card:hover .pkt span{transition-delay:0s}}
+
+/* Project case study additions: same panels, type and spacing as RP_WQC. */
+.case-gap{margin-top:16px}
+.case-note{border:1px solid rgba(242,184,75,.4);background:rgba(242,184,75,.06);border-radius:10px;padding:16px 18px;color:var(--mute);font-size:13px;line-height:1.7}
+.case-note b{display:block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#f2b84b;margin-bottom:5px}
+.case-caption{font-size:13px;color:var(--mute);margin-top:18px}
+.case-outcome{border-top:1px solid var(--line2);padding-top:18px;margin-top:24px}
+.case-outcome p{max-width:760px;color:var(--mute);font-size:14px;margin-top:8px}
+.timing-lines{display:grid;gap:8px}
+.timing-lines>div{display:grid;grid-template-columns:115px 1fr;align-items:center;gap:14px}
+.timing-lines b{font:400 11px var(--mono);color:var(--dim)}
+.t-seq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.t-seq i{font:400 11px var(--mono);font-style:normal;text-align:center;color:var(--mute);background:#0b0d0b;border:1px solid var(--line);border-radius:5px;padding:9px 3px}
+.t-seq i.active{color:var(--lime);border-color:rgba(127,238,100,.4);background:var(--lime-dim)}
+@media(max-width:600px){.timing-lines>div{grid-template-columns:1fr;gap:4px}.t-seq i{font-size:10px;overflow-wrap:anywhere}.case-note{padding:14px}}

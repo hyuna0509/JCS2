@@ -26,19 +26,28 @@
 <div class="main">
 <div class="wrap crumb"><a href="index.html#work">← All work</a> / BLOCK3_TRB_SC</div>
 
-<section id="overview">
-  <div class="wrap">
-    <div class="head"><div class="kicker">Additional Project 01 · 2026.01 – 2026.05</div><h2>BLOCK3_TRB_SC. Architecture analysis.</h2><p class="sub">시험장비 내부 구조와 데이터 흐름을 분석하고 자료로 정리했습니다.</p></div>
-    <div class="band melt-c">
-    <div class="grid g4">
-      <div class="card"><h3>UART</h3><p>UART 데이터 흐름</p></div>
-      <div class="card"><h3>BRAM</h3><p>BRAM 저장 경로</p></div>
-      <div class="card"><h3>Frame</h3><p>프레임 처리 구조</p></div>
-      <div class="card"><h3>Timing</h3><p>타이밍 관련 구조 분석</p></div>
-    </div>
-    </div>
-  </div>
-</section>
+<section id="overview"><div class="wrap">
+  <div class="head"><div class="kicker">Additional Project 01 · 2026.01 – 2026.05</div><h2>BLOCK3_TRB_SC. Architecture analysis.</h2><p class="sub">프로젝트 자료에는 시험장비 인터페이스, 데이터 흐름, 저장·프레임·타이밍 구조의 분석 항목이 정리돼 있습니다. 개인의 직접 수행 범위는 확인 중입니다.</p></div>
+  <div class="case-note"><b>표기 기준</b>프로젝트 기간은 제공된 자료에 기록되어 있습니다. 아래 기술 항목은 자료 기반 정리 후보이며, 직접 분석·RTL 구현·수정·검증 여부는 확인이 필요합니다. 아래 FSM, 프레임, 테스트벤치는 비군사용 실험 로거를 위한 가상 설계 예시이며 실제 장비 구조나 결과가 아닙니다. 프로젝트명 공개는 승인 전제입니다.</div>
+  <div class="grid g2 case-gap"><div class="card"><span class="label">자료 기반 정리 후보 · 직접 수행 확인 필요</span><h3>데이터 경로를 읽고 설명</h3><p>입력에서 저장·출력까지 신호와 상태의 관계를 추적하고 프레임·타이밍 관찰 지점을 정리하는 사례로 구성했습니다.</p></div><dl class="card spec" style="gap:0"><div><dt>Focus</dt><dd>Interface / Data flow</dd></div><div><dt>Topics</dt><dd>UART · BRAM · Frame · Timing</dd></div><div><dt>RTL role</dt><dd>직접 구현 여부 미확인</dd></div><div><dt>Demo</dt><dd>실험용 데이터 로거</dd></div></dl></div>
+  <div class="band melt-c case-gap"><div class="grid g4"><div class="card"><h3>UART</h3><p>입력 이벤트와 데이터 유효 시점</p></div><div class="card"><h3>Frame</h3><p>경계·순서·오류 상태</p></div><div class="card"><h3>BRAM</h3><p>쓰기 조건과 읽기 요청</p></div><div class="card"><h3>Timing</h3><p>유효 신호와 저장 이벤트 비교</p></div></div></div>
+</div></section>
+<section id="block-flow"><div class="wrap">
+  <div class="head"><div class="kicker">01 / SYSTEM ARCHITECTURE · CONCEPT</div><h2>Trace each data handoff.</h2><p class="sub">비군사용 실험 로거를 가정한 데이터 경로입니다. 실제 시험장비의 버스, 프레임 형식, 메모리 구성을 나타내지 않습니다.</p></div>
+  <div class="panel"><div class="ptop"><span class="label">Illustrative data path</span><span class="tagm">CONCEPT ONLY</span></div><div class="flowrow"><span>실험용 입력<br><small>UART 예시</small></span><i>→</i><span>경계 판별<br><small>Frame FSM</small></span><i>→</i><span>임시 저장<br><small>BRAM 예시</small></span><i>→</i><span>상태 조회<br><small>읽기/진단</small></span></div></div>
+  <div class="grid g3 case-gap"><div class="card"><span class="label">Design decision · demo</span><h3>경계와 유효값 분리</h3><p>수신 완료 신호가 나온 데이터만 프레임 판별기로 넘기고, 불완전 입력은 저장 경로로 보내지 않는다고 가정합니다.</p></div><div class="card"><span class="label">Design decision · demo</span><h3>쓰기 조건을 한 곳에</h3><p>프레임 유효와 저장 가능 상태가 동시에 참일 때만 쓰기 요청을 만듭니다. 포인터 갱신 조건도 동일하게 둡니다.</p></div><div class="card"><span class="label">Contribution boundary</span><h3>실제 분석과 구분</h3><p>이 판단은 자료에 적힌 분석 주제를 설명하기 위한 설계 연습입니다. 직접 구현한 로직 또는 채택된 장비 설계라고 표시하지 않습니다.</p></div></div>
+</div></section>
+<section id="block-timing"><div class="wrap">
+  <div class="head"><div class="kicker">02 / TIMING &amp; SIMULATION · CONCEPT</div><h2>Observe before write.</h2><p class="sub">가상 프레임 수신을 통해 입력 유효, 프레임 판정, 메모리 쓰기 요청의 순서를 살펴봅니다. 숫자 주기나 처리량은 가정하지 않았습니다.</p></div>
+  <div class="panel"><div class="ptop"><span class="label">가상 파형 · 실제 시뮬레이터 캡처 아님</span><span class="tagm">EVENT ORDER</span></div><div class="timing-lines"><div><b>RX_VALID</b><span class="t-seq"><i>대기</i><i class="active">수신</i><i class="active">수신</i><i>대기</i></span></div><div><b>FRAME</b><span class="t-seq"><i>검색</i><i>수집</i><i class="active">판정</i><i>복귀</i></span></div><div><b>WRITE_EN</b><span class="t-seq"><i>0</i><i>0</i><i class="active">조건 충족</i><i>0</i></span></div></div><p class="case-caption">관찰 포인트: 쓰기 요청이 프레임 판정보다 앞서지 않는지, 불완전 입력 후 포인터가 바뀌지 않는지, 다음 입력 전에 상태가 복귀하는지.</p></div>
+  <div class="grid g2 case-gap"><div class="card"><span class="label">가상 테스트벤치</span><h3>Scoreboard 기준</h3><p>완성된 프레임만 기대 큐에 넣고, 저장 요청 시점의 데이터와 순서를 비교합니다. 프레임 중단·연속 입력·재시작을 별도 자극으로 둡니다.</p></div><div class="card"><span class="label">Timing observation</span><h3>기능 파형과 구현 타이밍</h3><p>유효 신호의 논리적 순서를 확인하는 기능 검증과 Setup/Hold·WNS/TNS를 보는 구현 후 분석은 별개입니다. 실제 타이밍 수치는 확보되지 않았습니다.</p></div></div>
+</div></section>
+<section id="block-debug"><div class="wrap">
+  <div class="head"><div class="kicker">03 / DEBUGGING &amp; VERIFICATION · CONCEPT</div><h2>Locate the first mismatch.</h2><p class="sub">오류를 가정해 분석 순서를 보여줍니다. 실제 발생한 장애나 수정 완료 사례가 아닙니다.</p></div>
+  <div class="grid g3"><div class="card"><span class="label">Symptom · hypothetical</span><h3>저장 항목 누락</h3><p>가상 로거에서 기대 프레임 수와 관찰 저장 요청 수가 다르다고 가정합니다.</p></div><div class="card"><span class="label">Isolation · hypothetical</span><h3>첫 불일치 시점</h3><p>수신 완료 → 프레임 판정 → 쓰기 요청 → 포인터 갱신 순서로 비교합니다.</p></div><div class="card"><span class="label">Decision · hypothetical</span><h3>원인 확정은 보류</h3><p>자극 누락인지, 경계 판정인지, 저장 조건인지 구분한 후에만 RTL 변경 후보를 제시합니다.</p></div></div>
+  <div class="panel case-gap"><table><thead><tr><th>DEMO CHECK</th><th>EXPECTED</th><th>EVIDENCE TO COLLECT</th></tr></thead><tbody><tr><td>완성 프레임</td><td>한 번만 저장 요청</td><td>프레임 유효·쓰기 신호</td></tr><tr><td>중단된 프레임</td><td>저장 요청 없음</td><td>상태 복귀·포인터 유지</td></tr><tr><td>연속 입력</td><td>입력 순서 유지</td><td>기대 큐와 읽기 결과</td></tr></tbody></table></div>
+  <div class="case-outcome"><span class="label">Engineering outcome</span><p>확인된 사실은 프로젝트 기간과 원본 자료에 기록된 분석 후보 항목입니다. 개인의 분석 산출물·구현·시험 결과는 확인 전까지 성과로 기재하지 않습니다.</p></div>
+</div></section>
 <section class="pager"><div class="wrap">
   <a class="card" href="mojave-stol.html" style="min-height:200px"><span class="label">Next · Additional Project 02</span><div><h3 style="font-size:26px">MOJAVE_STOL</h3><p style="margin-top:6px">Multi-board Integration &amp; Bring-up</p></div><span class="go">Open →</span></a>
 </div></section>

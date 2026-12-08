@@ -26,19 +26,28 @@
 <div class="main">
 <div class="wrap crumb"><a href="index.html#work">← All work</a> / MOJAVE_STOL</div>
 
-<section id="overview">
-  <div class="wrap">
-    <div class="head"><div class="kicker">Additional Project 02 · 2026.06 – 진행 중</div><h2>MOJAVE_STOL. Integration &amp; bring-up.</h2><p class="sub">다중 보드 연동 구조를 분석하고, MPSoC 설정 및 프로젝트 재현, 초기 Bring-up과 사용 절차 문서화를 진행하고 있습니다.</p></div>
-    <div class="band melt-d">
-    <div class="grid g4">
-      <div class="card"><h3>System Integration</h3><p>다중 보드 연동 구조 분석</p></div>
-      <div class="card"><h3>MPSoC Configuration</h3><p>설정 및 프로젝트 재현</p></div>
-      <div class="card"><h3>Bring-up</h3><p>초기 설정 및 동작 확인</p></div>
-      <div class="card"><h3>Documentation</h3><p>설정법 및 사용 절차 문서화</p></div>
-    </div>
-    </div>
-  </div>
-</section>
+<section id="overview"><div class="wrap">
+  <div class="head"><div class="kicker">Additional Project 02 · 2026.06 – 진행 중*</div><h2>MOJAVE_STOL. Integration &amp; bring-up.</h2><p class="sub">프로젝트 자료에는 다중 보드 연동, MPSoC 설정·재현, 초기 Bring-up 및 절차 문서화 항목이 정리돼 있습니다. 개인의 상세 수행 범위는 확인 중입니다.</p></div>
+  <div class="case-note"><b>표기 기준</b>프로젝트 시작 시점은 제공된 자료에 기록되어 있습니다. 아래 업무 항목은 자료 기반 정리 후보이며 직접 수행 범위와 종료 시점은 최종 확인이 필요합니다. 아래 시각화는 교육용 센서 보드와 모니터 보드의 가상 예시입니다. 실제 보드 연결·초기화 순서·신호·시험 결과가 아니며 프로젝트명 공개는 승인 전제입니다.</div>
+  <div class="grid g2 case-gap"><div class="card"><span class="label">자료 기반 수행 후보 · 직접 범위 확인 필요</span><h3>재현 가능한 초기 구동</h3><p>연동 구조 분석, MPSoC 설정·프로젝트 재현, 초기 확인과 절차 문서화 항목을 중심으로 구성했습니다. 특정 수행·오류 해결·RTL 신규 구현·타이밍 클로저는 확인되지 않았습니다.</p></div><dl class="card spec" style="gap:0"><div><dt>Focus</dt><dd>Integration / Bring-up</dd></div><div><dt>Platform</dt><dd>MPSoC 설정·프로젝트 재현</dd></div><div><dt>Review</dt><dd>설정·초기 확인 절차 후보</dd></div><div><dt>Demo</dt><dd>교육용 센서 보드 연동</dd></div></dl></div>
+  <div class="band melt-d case-gap"><div class="grid g4"><div class="card"><h3>System Integration</h3><p>보드 간 역할과 경계 파악</p></div><div class="card"><h3>Configuration</h3><p>설정과 빌드 재현성 확인</p></div><div class="card"><h3>Bring-up</h3><p>초기 상태를 단계별로 관찰</p></div><div class="card"><h3>Documentation</h3><p>조건·순서·관찰 결과 기록</p></div></div></div>
+</div></section>
+<section id="mojave-arch"><div class="wrap">
+  <div class="head"><div class="kicker">01 / SYSTEM ARCHITECTURE · CONCEPT</div><h2>Define each board boundary.</h2><p class="sub">교육용 데모에서 입력 보드, MPSoC 평가 보드, 모니터 화면의 책임을 나눠 보았습니다. 실제 장비의 물리 연결이나 사양은 담지 않았습니다.</p></div>
+  <div class="panel"><div class="ptop"><span class="label">비군사용 일반 인터페이스 개념도</span><span class="tagm">CONCEPT ONLY</span></div><div class="flowrow"><span>센서 평가 보드<br><small>상태/샘플 생성</small></span><i>→</i><span>MPSoC 평가 보드<br><small>설정·상태 확인</small></span><i>→</i><span>모니터 UI<br><small>관찰·기록</small></span></div></div>
+  <div class="grid g3 case-gap"><div class="card"><span class="label">설계 판단 · 가상</span><h3>입력 유효를 먼저 확인</h3><p>상위 화면에 값이 없을 때 데이터 처리부를 바꾸기 전에 보드 경계의 입력 유효와 초기 상태를 확인합니다.</p></div><div class="card"><span class="label">설계 판단 · 가상</span><h3>설정과 기능을 분리</h3><p>클럭·리셋·핀 설정 재현 여부를 확인한 뒤 기능 경로를 검증합니다. 설정 차이를 RTL 결함으로 오인하지 않도록 합니다.</p></div><div class="card"><span class="label">기여 경계</span><h3>자료의 업무 후보와 구분</h3><p>데모의 보드 역할 분담과 판단은 역량 설명용입니다. 실제 설계 변경 또는 문제 해결 성과가 아닙니다.</p></div></div>
+</div></section>
+<section id="mojave-sequence"><div class="wrap">
+  <div class="head"><div class="kicker">02 / TIMING &amp; BRING-UP · CONCEPT</div><h2>Bring up in observable steps.</h2><p class="sub">가상 초기 구동 순서를 상태 관찰 지점과 묶었습니다. 실제 리셋 타이밍, 신호 극성, 보드 사양은 사용하지 않았습니다.</p></div>
+  <div class="panel"><div class="ptop"><span class="label">가상 이벤트 순서 · 실측 파형 아님</span><span class="tagm">RESET → READY → DATA</span></div><div class="timing-lines"><div><b>CONFIG</b><span class="t-seq"><i class="active">적용</i><i>확인</i><i>유지</i><i>유지</i></span></div><div><b>RESET</b><span class="t-seq"><i class="active">초기화</i><i>해제</i><i>안정</i><i>운용</i></span></div><div><b>STATUS</b><span class="t-seq"><i>대기</i><i>준비</i><i class="active">유효</i><i>기록</i></span></div></div><p class="case-caption">관찰 포인트: 준비 상태 이전에 데이터가 유효로 해석되지 않는지, 초기화 재시도 후 상태가 일관되게 복귀하는지.</p></div>
+  <div class="grid g2 case-gap"><div class="card"><span class="label">가상 테스트벤치 계획</span><h3>상태 전이와 재시도</h3><p>설정 완료 전 입력, 정상 초기화, 중간 재설정, 데이터 유효 지연을 자극으로 둡니다. 기대 상태와 관찰 상태를 단계별로 비교합니다.</p></div><div class="card"><span class="label">Timing observation</span><h3>순서와 물리 타이밍 분리</h3><p>데모의 이벤트 순서는 기능 검증 대상입니다. 실제 클럭 제약, WNS/TNS 또는 Setup/Hold 분석 결과를 암시하지 않습니다.</p></div></div>
+</div></section>
+<section id="mojave-debug"><div class="wrap">
+  <div class="head"><div class="kicker">03 / DEBUGGING &amp; VERIFICATION · CONCEPT</div><h2>Reproduce before changing logic.</h2><p class="sub">교육용 보드가 준비 상태로 넘어가지 않는 가상 상황을 통해 초기 구동 디버깅의 판단 순서를 보여줍니다.</p></div>
+  <div class="grid g3"><div class="card"><span class="label">01 / Reproduce</span><h3>같은 설정으로 재시작</h3><p>프로젝트 버전, 설정 순서, 초기 조건을 고정해 증상이 반복되는지 확인합니다.</p></div><div class="card"><span class="label">02 / Observe</span><h3>경계마다 상태 읽기</h3><p>구성 완료, 초기화 해제, 입력 유효, 상태 표시를 분리해 첫 불일치 지점을 찾습니다.</p></div><div class="card"><span class="label">03 / Decide</span><h3>변경 범위 최소화</h3><p>설정 문제와 기능 로직 문제를 구분한 뒤 수정 후보를 정합니다. 이 사례는 실제 수정 이력이 아닙니다.</p></div></div>
+  <div class="panel case-gap"><table><thead><tr><th>DEMO CHECK</th><th>EXPECTED</th><th>OBSERVATION POINT</th></tr></thead><tbody><tr><td>설정 재현</td><td>같은 초기 상태</td><td>설정 기록·상태 표시</td></tr><tr><td>초기화 재시도</td><td>준비 상태로 복귀</td><td>상태 전이·오류 플래그</td></tr><tr><td>입력 지연</td><td>준비 전 데이터 무시</td><td>유효 신호·수락 상태</td></tr></tbody></table></div>
+  <div class="case-outcome"><span class="label">Engineering outcome</span><p>확인된 사실은 프로젝트 기간과 원본 자료에 기록된 업무 후보 항목입니다. 개인의 연동·초기 확인 산출물, 수정 내용, 시험 결과는 근거를 확인한 뒤에만 성과로 추가합니다.</p></div>
+</div></section>
 <section class="pager"><div class="wrap">
   <a class="card" href="rp-wqc.html" style="min-height:200px"><span class="label">Next · Selected Project 01</span><div><h3 style="font-size:26px">RP_WQC</h3><p style="margin-top:6px">FPGA-based Interface &amp; Control System</p></div><span class="go">Open →</span></a>
 </div></section>

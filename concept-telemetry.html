@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telemetry Packet Controller · Concept study · 최종섭 Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav aria-label="주요 메뉴">
+  <div class="wrap">
+    <a href="index.html">Choi Jong Seop</a>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="notes.html">Notes</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="이 페이지의 섹션"></aside>
+<div class="main">
+<div class="wrap crumb"><a href="index.html#work">← All work</a> / Concept study / Telemetry Packet Controller</div>
+<section id="overview">
+  <div class="wrap">
+    <div class="head"><div class="kicker">Concept study 04 · Packet logic · 가상 예시</div><h2 data-nav="Overview">Telemetry Packet Controller</h2><p class="sub">센서 데이터를 프레임으로 구성하고 CRC-16 검사 상태를 내보내는 패킷 제어 모듈 개념 설계입니다. 오류가 발생하면 해당 프레임의 상태를 명확히 구분합니다.</p>
+      <div style="margin-top:16px"><span class="tagm">FSM</span><span class="tagm">CRC-16</span><span class="tagm">Error flags</span></div></div>
+    <div class="concept-note"><b>CONCEPT STUDY · 가상 예시</b>이 페이지의 구성, 사양, 파형, 검증 항목은 설계 사고 과정을 보여주기 위한 가상 예시입니다. 실제 경력, 제작, Vivado 실행 결과나 시험 결과를 나타내지 않습니다.</div>
+    <div class="band" style="margin-top:20px">
+      <div class="panel"><div class="ptop"><span class="label">System data flow</span><span class="label">illustrative</span></div><div class="flowrow"><span>PAYLOAD</span><i>→</i><span>FRAMER</span><i>→</i><span>CRC-16</span><i>→</i><span>PACKET OUT</span></div></div>
+    </div>
+    <div class="grid g4" style="margin-top:12px"><div class="card" style="min-height:0"><span class="label">Frame</span><span class="big" style="font-size:22px">Header + payload</span></div><div class="card" style="min-height:0"><span class="label">Check</span><span class="big" style="font-size:22px">CRC-16</span></div><div class="card" style="min-height:0"><span class="label">Control</span><span class="big" style="font-size:22px">State machine</span></div><div class="card" style="min-height:0"><span class="label">Status</span><span class="big" style="font-size:22px">Illustrative</span></div></div>
+  </div>
+</section>
+<section id="design">
+  <div class="wrap">
+    <div class="head"><h2 data-nav="Design intent">Architecture &amp; logic</h2></div>
+    <div class="grid g2">
+      <div class="card"><span class="label">Design challenge · 문제 정의</span><p>프레임 시작과 종료 조건이 모호하면 페이로드가 잘못 묶이거나 CRC 판정이 다른 프레임에 적용될 수 있습니다.</p></div>
+      <div class="card"><span class="label">Control strategy · 설계 접근</span><p>IDLE, HEADER, PAYLOAD, CHECK 상태를 분리하고, 프레임 종료 시점에만 CRC 결과와 오류 플래그를 확정하도록 설계합니다.</p></div>
+    </div>
+  </div>
+</section>
+<section id="verify">
+  <div class="wrap">
+    <div class="head"><h2 data-nav="Verification plan">Scenario checks</h2><p class="sub">실제 구현 시 확인할 항목입니다. 합격·통과 판정이나 실제 시뮬레이션 결과를 의미하지 않습니다.</p></div>
+    <div class="panel"><span class="label">Expected checks · not executed</span><ul class="checks"><li>정상 프레임에서 길이와 CRC 상태가 일치하는지 확인</li><li>페이로드 중단과 재개 시 상태기가 경계를 유지하는지 확인</li><li>CRC 불일치 프레임에만 오류 플래그가 표시되는지 확인</li></ul></div>
+  </div>
+</section>
+
+<section class="pager"><div class="wrap">
+  <a class="card" href="concept-pipeline.html" style="min-height:160px"><span class="label">Next · Concept study 01</span><div><h3 style="font-size:22px">Digital Signal Pipeline</h3></div><span class="go">Open →</span></a>
+</div></section>
+</div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Choi Jong Seop</h4><p>FPGA / SoC System Engineering.<br>하드웨어와 소프트웨어의 경계를 연결하고 검증합니다.</p></div>
+      <div><h4>Projects</h4><ul><li><a href="rp-wqc.html">RP_WQC</a></li><li><a href="uav-sjs.html">UAV_SJS</a></li><li><a href="block3-trb-sc.html">BLOCK3_TRB_SC</a></li><li><a href="mojave-stol.html">MOJAVE_STOL</a></li><li><a href="concept-pipeline.html">Concept studies</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="about.html">Profile</a></li><li><a href="about.html#certificates">Certificates</a></li><li><a href="about.html#training">Training</a></li><li><a href="about.html#expertise">Expertise</a></li><li><a href="about.html#timeline">Timeline</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="index.html">Home</a></li><li><a href="notes.html">Notes</a></li></ul></div>
+    </div>
+    <div class="legal">© 2027 Choi Jong Seop</div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXI-Stream DMA Bridge · Concept study · 최종섭 Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav aria-label="주요 메뉴">
+  <div class="wrap">
+    <a href="index.html">Choi Jong Seop</a>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="notes.html">Notes</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="이 페이지의 섹션"></aside>
+<div class="main">
+<div class="wrap crumb"><a href="index.html#work">← All work</a> / Concept study / AXI-Stream DMA Bridge</div>
+<section id="overview">
+  <div class="wrap">
+    <div class="head"><div class="kicker">Concept study 03 · SoC interconnect · 가상 예시</div><h2 data-nav="Overview">AXI-Stream DMA Bridge</h2><p class="sub">스트리밍 처리 블록과 메모리 전송 엔진 사이를 잇는 SoC 데이터 경로 개념 설계입니다. 두 인터페이스의 처리 속도 차이를 FIFO와 ready 신호로 조절합니다.</p>
+      <div style="margin-top:16px"><span class="tagm">AXI4-Stream</span><span class="tagm">FIFO buffering</span><span class="tagm">Backpressure</span></div></div>
+    <div class="concept-note"><b>CONCEPT STUDY · 가상 예시</b>이 페이지의 구성, 사양, 파형, 검증 항목은 설계 사고 과정을 보여주기 위한 가상 예시입니다. 실제 경력, 제작, Vivado 실행 결과나 시험 결과를 나타내지 않습니다.</div>
+    <div class="band" style="margin-top:20px">
+      <div class="panel"><div class="ptop"><span class="label">System data flow</span><span class="label">illustrative</span></div><div class="flowrow"><span>AXIS IN</span><i>→</i><span>ASYNC FIFO</span><i>→</i><span>DMA WRITER</span><i>→</i><span>MEMORY</span></div></div>
+    </div>
+    <div class="grid g4" style="margin-top:12px"><div class="card" style="min-height:0"><span class="label">Interface</span><span class="big" style="font-size:22px">AXI4-Stream</span></div><div class="card" style="min-height:0"><span class="label">Buffer</span><span class="big" style="font-size:22px">FIFO</span></div><div class="card" style="min-height:0"><span class="label">Control</span><span class="big" style="font-size:22px">Ready / Valid</span></div><div class="card" style="min-height:0"><span class="label">Status</span><span class="big" style="font-size:22px">Illustrative</span></div></div>
+  </div>
+</section>
+<section id="design">
+  <div class="wrap">
+    <div class="head"><h2 data-nav="Design intent">Architecture &amp; logic</h2></div>
+    <div class="grid g2">
+      <div class="card"><span class="label">Design challenge · 문제 정의</span><p>메모리 측 전송이 지연되면 스트림 입력을 계속 수락할 수 없어 버퍼 오버플로가 발생할 수 있습니다.</p></div>
+      <div class="card"><span class="label">Control strategy · 설계 접근</span><p>FIFO 점유율에 따라 상류 ready를 낮추고, 프레임 경계 정보와 데이터 유효 신호를 함께 저장하여 전송 재개 후 순서를 복원합니다.</p></div>
+    </div>
+  </div>
+</section>
+<section id="verify">
+  <div class="wrap">
+    <div class="head"><h2 data-nav="Verification plan">Scenario checks</h2><p class="sub">실제 구현 시 확인할 항목입니다. 합격·통과 판정이나 실제 시뮬레이션 결과를 의미하지 않습니다.</p></div>
+    <div class="panel"><span class="label">Expected checks · not executed</span><ul class="checks"><li>FIFO full/empty 경계에서 읽기와 쓰기 조건 확인</li><li>DMA 대기 중 입력 역압력이 전파되는지 확인</li><li>프레임 마지막 비트와 데이터 순서가 보존되는지 확인</li></ul></div>
+  </div>
+</section>
+
+<section class="pager"><div class="wrap">
+  <a class="card" href="concept-telemetry.html" style="min-height:160px"><span class="label">Next · Concept study 04</span><div><h3 style="font-size:22px">Telemetry Packet Controller</h3></div><span class="go">Open →</span></a>
+</div></section>
+</div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Choi Jong Seop</h4><p>FPGA / SoC System Engineering.<br>하드웨어와 소프트웨어의 경계를 연결하고 검증합니다.</p></div>
+      <div><h4>Projects</h4><ul><li><a href="rp-wqc.html">RP_WQC</a></li><li><a href="uav-sjs.html">UAV_SJS</a></li><li><a href="block3-trb-sc.html">BLOCK3_TRB_SC</a></li><li><a href="mojave-stol.html">MOJAVE_STOL</a></li><li><a href="concept-pipeline.html">Concept studies</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="about.html">Profile</a></li><li><a href="about.html#certificates">Certificates</a></li><li><a href="about.html#training">Training</a></li><li><a href="about.html#expertise">Expertise</a></li><li><a href="about.html#timeline">Timeline</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="index.html">Home</a></li><li><a href="notes.html">Notes</a></li></ul></div>
+    </div>
+    <div class="legal">© 2027 Choi Jong Seop</div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

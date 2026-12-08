@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Signal Pipeline · Concept study · 최종섭 Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav aria-label="주요 메뉴">
+  <div class="wrap">
+    <a href="index.html">Choi Jong Seop</a>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="notes.html">Notes</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="이 페이지의 섹션"></aside>
+<div class="main">
+<div class="wrap crumb"><a href="index.html#work">← All work</a> / Concept study / Digital Signal Pipeline</div>
+<section id="overview">
+  <div class="wrap">
+    <div class="head"><div class="kicker">Concept study 01 · RTL / Timing · 가상 예시</div><h2 data-nav="Overview">Digital Signal Pipeline</h2><p class="sub">100 MHz 클럭에서 16-bit 데이터를 처리하는 단일 단계 RTL 파이프라인. ready/valid 핸드셰이크로 출력 정지 중에도 데이터 순서와 무결성을 유지하는 설계 과정을 정리했습니다.</p>
+      <div style="margin-top:16px"><span class="tagm">Verilog HDL</span><span class="tagm">Register pipeline</span><span class="tagm">Ready / Valid</span></div></div>
+    <div class="concept-note"><b>CONCEPT STUDY · 가상 예시</b>이 페이지의 구성, 사양, 파형, 검증 항목은 설계 사고 과정을 보여주기 위한 가상 예시입니다. 실제 경력, 제작, Vivado 실행 결과나 시험 결과를 나타내지 않습니다.</div>
+    <div class="band" style="margin-top:20px">
+      <div class="panel"><div class="ptop"><span class="label">System data flow</span><span class="label">illustrative</span></div><div class="flowrow"><span>INPUT<br><small>16-bit sample</small></span><i>→</i><span>INPUT IF<br><small>valid / ready</small></span><i>→</i><span>PIPELINE REG<br><small>data[15:0] + valid</small></span><i>→</i><span>OUTPUT<br><small>16-bit sample</small></span></div></div>
+    </div>
+    <div class="grid g4" style="margin-top:12px"><div class="card" style="min-height:0"><span class="label">Clock · example</span><span class="big" style="font-size:22px">100 MHz</span></div><div class="card" style="min-height:0"><span class="label">Data width · example</span><span class="big" style="font-size:22px">16 bit</span></div><div class="card" style="min-height:0"><span class="label">Base latency · example</span><span class="big" style="font-size:22px">1 cycle</span></div><div class="card" style="min-height:0"><span class="label">Scenario</span><span class="big" style="font-size:22px">8 cycles</span></div></div>
+  </div>
+</section>
+<section id="design">
+  <div class="wrap">
+    <div class="head"><h2 data-nav="RTL architecture">RTL architecture</h2><p class="sub">입력 수락, 처리 레지스터, 출력 핸드셰이크를 하나의 동기식 데이터 경로로 연결했습니다. 레지스터가 비어 있거나 현재 출력이 수락될 때만 새 입력을 받습니다.</p></div>
+    <div class="grid g2">
+      <div class="card"><span class="label">Design requirements</span><ul class="checks" style="margin:0">
+        <li>데이터 손실 없는 연속 처리</li><li>상승 에지에서만 입력 수락과 출력 전송을 판정</li><li>출력 중단 시 기존 샘플과 valid 상태 유지</li><li>수신 재개 시 입력 순서대로 전송</li></ul></div>
+      <div class="card"><span class="label">Implementation · 단일 단계 동기식 제어</span>
+<pre class="code" style="margin:0"><s>// 개념 예시</s>
+accept   = in_valid  &amp; in_ready;
+transfer = out_valid &amp; out_ready;
+<em>assign</em> in_ready = !reg_valid || out_ready;</pre></div>
+    </div>
+  </div>
+</section>
+<section id="timing">
+  <div class="wrap">
+    <div class="head"><h2 data-nav="Timing">Timing &amp; simulation</h2><p class="sub">8개 상승 에지에서 핸드셰이크와 레지스터 상태가 어떻게 변하는지 설명합니다. 실제 RTL 시뮬레이터 캡처가 아닌 모델 예시입니다.</p></div>
+    <div class="grid g4">
+      <div class="card"><span class="label">01 / Clock</span><div><h3>Clock synchronization</h3><p>100 MHz, 10 ns 주기를 가정하며 모든 상태 갱신은 상승 에지에서 이뤄집니다.</p></div></div>
+      <div class="card"><span class="label">02 / Latency</span><div><h3>Pipeline latency</h3><p>정상 흐름에서 C1에 수락한 A1을 C2에 전송합니다. 기본 지연은 1사이클입니다.</p></div></div>
+      <div class="card"><span class="label">03 / Backpressure</span><div><h3>Flow control</h3><p>C3–C4에서 수신측 ready가 0이면 B2를 유지하며 C3 입력을 대기시킵니다.</p></div></div>
+      <div class="card"><span class="label">04 / Integrity</span><div><h3>Ordered delivery</h3><p>수신이 재개된 C5부터 B2, C3, D4를 순서대로 전송합니다.</p></div></div>
+    </div>
+  </div>
+</section>
+<section id="fix">
+  <div class="wrap">
+    <div class="head"><h2 data-nav="Backpressure handling">Backpressure handling</h2><p class="sub">출력 중단 시 레지스터를 무조건 갱신하는 결함을 가정하고, valid/ready 제어로 출력이 수락될 때까지 기존 데이터를 보존하는 방법을 정리했습니다.</p></div>
+    <div class="grid g2">
+      <div class="card"><span class="label">Before · hypothetical faulty update</span><div><h3>대기 중 데이터 덮어쓰기</h3><p>출력 ready가 0인데도 신규 입력으로 레지스터를 갱신하면 B2가 전송되기 전에 사라집니다.</p></div><span class="mono" style="font-size:12px;color:var(--dim)">REG B2 → REG C3 → B2 LOST</span></div>
+      <div class="card"><span class="label">After · handshake gated</span><div><h3>전송 완료까지 데이터 유지</h3><p>출력 정지 중 in_ready를 0으로 낮춰 C3 입력을 대기시키고, B2와 valid를 그대로 유지합니다.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">REG B2 → HOLD B2 → SEND B2</span></div>
+    </div>
+  </div>
+</section>
+<section id="verify">
+  <div class="wrap">
+    <div class="head"><h2 data-nav="Verification matrix">Verification matrix</h2><p class="sub">8사이클 모델에 대한 기대 동작과 예시 관찰입니다. 실제 RTL 테스트벤치나 타이밍 클로저 결과가 아닙니다.</p></div>
+    <div class="panel"><table>
+      <thead><tr><th>Scenario</th><th>Expected behavior</th><th>Example observation</th><th>Model check</th></tr></thead>
+      <tbody>
+        <tr><td>연속 입력</td><td>C1–C2에서 A1, B2 순서대로 수락</td><td>A1은 C2 전송, B2는 레지스터에 저장</td><td>예시</td></tr>
+        <tr><td>출력 중단</td><td>C3–C4에서 B2 유지, C3 미수락</td><td>reg_data=B2, in_ready=0</td><td>예시</td></tr>
+        <tr><td>출력 재개</td><td>C5에서 B2 전송과 C3 수락 동시 발생</td><td>전송 B2, 다음 reg_data=C3</td><td>예시</td></tr>
+        <tr><td>순서 · 무결성</td><td>입력 4개 모두 순서대로 출력</td><td>A1 → B2 → C3 → D4</td><td>예시</td></tr>
+        <tr><td>입력 종료</td><td>C8에서 D4 전송 후 valid 해제</td><td>reg_valid=0</td><td>예시</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section class="pager"><div class="wrap">
+  <a class="card" href="concept-sensor.html" style="min-height:160px"><span class="label">Next · Concept study 02</span><div><h3 style="font-size:22px">Multi-Channel Sensor Capture</h3></div><span class="go">Open →</span></a>
+</div></section>
+</div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Choi Jong Seop</h4><p>FPGA / SoC System Engineering.<br>하드웨어와 소프트웨어의 경계를 연결하고 검증합니다.</p></div>
+      <div><h4>Projects</h4><ul><li><a href="rp-wqc.html">RP_WQC</a></li><li><a href="uav-sjs.html">UAV_SJS</a></li><li><a href="block3-trb-sc.html">BLOCK3_TRB_SC</a></li><li><a href="mojave-stol.html">MOJAVE_STOL</a></li><li><a href="concept-pipeline.html">Concept studies</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="about.html">Profile</a></li><li><a href="about.html#certificates">Certificates</a></li><li><a href="about.html#training">Training</a></li><li><a href="about.html#expertise">Expertise</a></li><li><a href="about.html#timeline">Timeline</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="index.html">Home</a></li><li><a href="notes.html">Notes</a></li></ul></div>
+    </div>
+    <div class="legal">© 2027 Choi Jong Seop</div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

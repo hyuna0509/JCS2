@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최종섭 · FPGA / SoC · RTL Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav aria-label="주요 메뉴">
+  <div class="wrap">
+    <a href="index.html">Choi Jong Seop</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="notes.html">Notes</a></li>
+    </ul>
+    <a class="btn" href="about.html">About me</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Engineering Portfolio / 2027</div>
+    <h1>FPGA / SoC <span class="hl">System Engineering</span></h1>
+    <p class="sub">하드웨어와 소프트웨어의 경계를 연결하고, 설계된 시스템이 실제 환경에서 정상적으로 동작하는지 검증합니다.</p>
+    <div class="actions"><a class="btn" href="about.html">About me</a><a class="btn ghost" href="#work">View work</a></div>
+    <div class="term" aria-label="자기소개 터미널">
+      <div class="tbar"><i></i><i></i><i></i></div>
+      <pre id="typed" data-lines='[{"cmd":1,"t":"whoami"},{"t":"choi_jong_seop  # FPGA / SoC System Engineering"},{"cmd":1,"t":"cat focus.txt"},{"t":"Interface · Integration · Verification"},{"cmd":1,"t":"ls projects/"},{"t":"RP_WQC  UAV_SJS  BLOCK3_TRB_SC  MOJAVE_STOL"}]'></pre>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="cols4">
+    <div><b>FPGA &amp; SOC</b><span>Zynq UltraScale+ MPSoC · Vivado 2019.2.1 · PS–PL integration</span></div>
+    <div><b>INTERFACE</b><span>SPI / UART · ADC / DAC control · AXI register map</span></div>
+    <div><b>VERIFICATION</b><span>RTL testbench · CDC IP integration · register debug</span></div>
+    <div><b>HW TESTING</b><span>Oscilloscope · spectrum analyzer · environmental test</span></div>
+  </div>
+  <div class="strip">
+    <span class="label">Certified &amp;<br>trained</span>
+    <span>전기기사</span><span>전기공사기사</span><span>임베디드기사</span><span>Cadence IC</span><span>Cadence PCB</span>
+  </div>
+</div>
+
+<div class="layout">
+<aside class="side" aria-label="프로젝트"></aside>
+<div class="main">
+
+<section id="work">
+  <div class="head"><div class="kicker">3 Years · 4 Projects · MPSoC</div><h2 data-nav="Overview">Projects that connect hardware, logic and systems</h2><p class="sub">프로젝트를 선택하면 상세 페이지로 이동합니다.</p></div>
+</section>
+
+<section id="rp-wqc" style="padding-top:24px">
+  <div class="kicker">Selected Project 01 · 2025.04 – 진행 중</div>
+  <h3 data-nav="RP_WQC" style="font-size:24px">RP_WQC — FPGA-based Interface &amp; Control System</h3>
+  <p class="sub">FPGA/MPSoC 환경에서 주변장치와 프로세서 간의 인터페이스를 구축하고, 다양한 시스템 입력 조건에 따라 제어 로직이 동작하도록 구현한 프로젝트입니다.</p>
+  <div class="code" style="margin-top:24px"><span class="p">$</span> project --info rp_wqc
+<b>platform </b>  Zynq UltraScale+ MPSoC
+<b>tool     </b>  Vivado 2019.2.1
+<b>interface</b>  SPI / UART / ADC / DAC
+<b>verify   </b>  testbench · status register
+<b>scope    </b>  MPSoC 설정 · PS–PL 연동 · RTL 제어 로직 · 시험 문서</div>
+  <div class="trio">
+    <div><h3>System integration</h3><p>회로도 기반 MPSoC 설정, PS–PL 역할 분담 및 연동</p></div>
+    <div><h3>Interface &amp; control</h3><p>SPI·UART·ADC·DAC 제어, 진리표 기반 case 제어 로직</p></div>
+    <div><h3>Verification</h3><p>테스트벤치, CDC IP 연동, 상태 레지스터 기반 디버깅</p></div>
+  </div>
+  <a class="btn" href="rp-wqc.html">Case study</a>
+</section>
+
+<section id="uav-sjs">
+  <div class="kicker">Selected Project 02 · 2024.04 – 2026.01</div>
+  <h3 data-nav="UAV_SJS" style="font-size:24px">UAV_SJS — Hardware Testing &amp; System Verification</h3>
+  <p class="sub">방산용 전자장비의 조립 및 운용, 계측기를 활용한 신호 측정, 다양한 시험 환경에서의 장비 기능 검증을 수행했습니다.</p>
+  <div class="code" style="margin-top:24px"><span class="p">$</span> project --info uav_sjs
+<b>measure </b>  oscilloscope · spectrum analyzer
+<b>test    </b>  environmental chamber
+<b>docs    </b>  시험절차서 · 시험성적서</div>
+  <div class="trio">
+    <div><h3>Measurement</h3><p>계측기를 활용한 신호 측정 및 결과 분석</p></div>
+    <div><h3>Environmental test</h3><p>챔버 및 환경시험에서의 장비 기능 검증</p></div>
+    <div><h3>Re-test loop</h3><p>문제 확인 → 원인 검토 → 조치 → 재시험 → 판단</p></div>
+  </div>
+  <a class="btn" href="uav-sjs.html">Learn more</a>
+</section>
+
+<section id="block3">
+  <div class="kicker">Additional Project 01 · 2026.01 – 2026.05</div>
+  <h3 data-nav="BLOCK3_TRB_SC" style="font-size:24px">BLOCK3_TRB_SC — Test Equipment Architecture Analysis</h3>
+  <p class="sub">시험장비 내부 구조와 데이터 흐름을 분석하고 자료로 정리했습니다.</p>
+  <div class="code" style="margin-top:24px"><span class="p">$</span> project --info block3_trb_sc
+<b>analysis</b>  UART 데이터 흐름 · BRAM 저장 경로
+<b>        </b>  프레임 처리 구조 · 타이밍 관련 구조</div>
+  <div style="margin-top:24px"><a class="btn" href="block3-trb-sc.html">Learn more</a></div>
+</section>
+
+<section id="mojave">
+  <div class="kicker">Additional Project 02 · 2026.06 – 진행 중</div>
+  <h3 data-nav="MOJAVE_STOL" style="font-size:24px">MOJAVE_STOL — Multi-board Integration &amp; Bring-up</h3>
+  <p class="sub">다중 보드 연동 구조를 분석하고, MPSoC 설정 및 프로젝트 재현, 초기 Bring-up과 사용 절차 문서화를 진행하고 있습니다.</p>
+  <div class="code" style="margin-top:24px"><span class="p">$</span> project --info mojave_stol
+<b>integrate</b>  다중 보드 연동 구조 분석
+<b>configure</b>  MPSoC 설정 및 프로젝트 재현
+<b>bring-up </b>  초기 설정 및 동작 확인 · 절차 문서화</div>
+  <div style="margin-top:24px"><a class="btn" href="mojave-stol.html">Learn more</a></div>
+</section>
+
+<section id="approach">
+  <div class="head"><h2 data-nav="How I work">Connecting hardware, logic and systems</h2><p class="sub">FPGA/MPSoC 기반 인터페이스 및 시스템 개발을 담당하는 엔지니어입니다.</p></div>
+  <div class="num">
+    <div><i>1</i><h3>Build</h3><p>하드웨어 회로도를 기반으로 MPSoC 개발 환경을 구축하고, PS–PL 간 역할 분담, 주변장치 연동, 디지털 인터페이스 및 시스템 제어 로직을 구현해 왔습니다.</p></div>
+    <div><i>2</i><h3>Verify</h3><p>설계 단계뿐 아니라 계측기를 활용한 실제 장비 검증, 환경시험, 시험절차서 및 시험성적서 작성까지 경험하며 시스템의 동작과 신뢰성을 검증하는 역량을 쌓았습니다.</p></div>
+    <div><i>3</i><h3>Integrate</h3><p>개별 기능의 구현을 넘어 각 구성 요소가 하나의 시스템으로 정상적으로 동작할 수 있도록 설계하고 검증하는 것을 중요하게 생각합니다.</p></div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="grid g2">
+    <a class="card" href="about.html"><span class="label">About</span><div><h3>Profile, certificates &amp; training</h3><p>자기소개, 자격사항, 연수활동, 기술 역량, 경력 타임라인.</p></div><span class="go">Open →</span></a>
+    <a class="card" href="notes.html"><span class="label">Notes</span><div><h3 data-nav="Notes">Notes on this portfolio</h3><p>도식·파형·수치는 개념 예시이며, 담당 범위와 표기 기준을 정리했습니다.</p></div><span class="go">Open →</span></a>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Interface. Integration. <span class="hl">Verification.</span></h2>
+  <a class="btn" href="about.html">About me</a>
+</div>
+
+</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Choi Jong Seop</h4><p>FPGA / SoC System Engineering.<br>하드웨어와 소프트웨어의 경계를 연결하고 검증합니다.</p></div>
+      <div><h4>Projects</h4><ul><li><a href="rp-wqc.html">RP_WQC</a></li><li><a href="uav-sjs.html">UAV_SJS</a></li><li><a href="block3-trb-sc.html">BLOCK3_TRB_SC</a></li><li><a href="mojave-stol.html">MOJAVE_STOL</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="about.html">Profile</a></li><li><a href="about.html#certificates">Certificates</a></li><li><a href="about.html#training">Training</a></li><li><a href="about.html#expertise">Expertise</a></li><li><a href="about.html#timeline">Timeline</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="index.html">Home</a></li><li><a href="notes.html">Notes</a></li></ul></div>
+    </div>
+    <div class="legal">© 2027 Choi Jong Seop</div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

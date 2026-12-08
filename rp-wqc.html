@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RP_WQC · 최종섭 · FPGA / SoC Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav aria-label="주요 메뉴">
+  <div class="wrap">
+    <a href="index.html">Choi Jong Seop</a>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="notes.html">Notes</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="이 페이지의 섹션"></aside>
+<div class="main">
+<div class="wrap crumb"><a href="index.html#work">← All work</a> / RP_WQC</div>
+<!-- 05 RP_WQC -->
+<section id="rpwqc">
+  <div class="wrap">
+    <div class="head"><div class="kicker">Selected Project 01</div><h2>RP_WQC. Interface &amp; Control.</h2><p class="sub">FPGA/MPSoC 환경에서 주변장치와 프로세서 간의 인터페이스를 구축하고, 다양한 시스템 입력 조건에 따라 제어 로직이 동작하도록 구현한 프로젝트입니다.</p></div>
+    <div class="grid g2">
+      <div class="card"><p>하드웨어 회로도를 기반으로 개발 환경을 설정하고, 인터페이스 구현부터 실제 동작 확인 및 시험 문서 작성까지 수행했습니다.</p><span class="label">신호처리 알고리즘 설계는 별도 팀 담당 영역</span></div>
+      <dl class="card spec" style="gap:0">
+        <div><dt>PERIOD</dt><dd>2025.04 – 진행 중</dd></div>
+        <div><dt>PLATFORM</dt><dd>Zynq UltraScale+</dd></div>
+        <div><dt>TOOL</dt><dd>Vivado 2019.2.1</dd></div>
+        <div><dt>INTERFACE</dt><dd>SPI / UART</dd></div>
+        <div><dt>VERIFY</dt><dd>Testbench / Register</dd></div>
+      </dl>
+    </div>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card"><h3>Development Environment</h3><p>회로도 기반 MPSoC 설정</p></div>
+      <div class="card"><h3>System Integration</h3><p>PS–PL 역할 분담 및 연동</p></div>
+      <div class="card"><h3>RTL Implementation</h3><p>시스템 제어 로직 구현</p></div>
+      <div class="card"><h3>Peripheral Interface</h3><p>SPI · UART · ADC · DAC 제어</p></div>
+      <div class="card"><h3>Verification</h3><p>레지스터 Read/Write 및 기능 검증</p></div>
+      <div class="card"><h3>Documentation</h3><p>시험절차 수립 및 시험 문서 작성</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ARCHITECTURE -->
+<section id="arch">
+  <div class="wrap">
+    <div class="head"><h2>PS–PL role split.</h2><p class="sub">빠른 데이터 처리가 필요한 영역과 저속 시스템 제어 영역을 구분해 PS와 PL의 역할을 나누고, 기존 AXI 레지스터맵을 활용해 시스템을 연동했습니다.</p></div>
+    <div class="band melt-a">
+    <div class="panel" id="archDiag">
+      <div class="ptop">
+        <div class="seg" role="group" aria-label="담당 영역 강조">
+          <button data-hl="cfg">시스템 설정·연동</button>
+          <button data-hl="impl">직접 구현</button>
+          <button data-hl="other">타 팀 담당</button>
+        </div>
+        <span class="label">concept · 실제 회로/사양 아님</span>
+      </div>
+      <svg viewBox="0 0 1080 380" role="img" aria-label="PS-PL 역할 분담 개념도">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5c5c"/></marker></defs>
+        <g font-family="Geist Mono, monospace" font-size="13">
+          <text x="20" y="28" fill="#5c5c5c" font-size="11">PERIPHERALS / EXT I/O</text>
+          <g class="blk" data-g="impl"><rect x="20" y="44" width="170" height="54" rx="12" fill="#14200f" stroke="#7fee64"/><text x="105" y="76" fill="#efefef" text-anchor="middle">SPI Device</text></g>
+          <g class="blk" data-g="impl"><rect x="20" y="112" width="170" height="54" rx="12" fill="#14200f" stroke="#7fee64"/><text x="105" y="144" fill="#efefef" text-anchor="middle">UART</text></g>
+          <g class="blk" data-g="impl"><rect x="20" y="180" width="170" height="54" rx="12" fill="#14200f" stroke="#7fee64"/><text x="105" y="212" fill="#efefef" text-anchor="middle">ADC / DAC</text></g>
+          <g class="blk" data-g="cfg"><rect x="20" y="248" width="170" height="54" rx="12" fill="#1d1d1d" stroke="#8a8a8a"/><text x="105" y="280" fill="#efefef" text-anchor="middle">External Inputs</text></g>
+          <rect x="260" y="20" width="560" height="340" rx="18" fill="none" stroke="#262626"/>
+          <text x="280" y="44" fill="#5c5c5c" font-size="11">ZYNQ ULTRASCALE+ MPSoC</text>
+          <g class="blk" data-g="cfg"><rect x="290" y="64" width="220" height="270" rx="14" fill="#1d1d1d" stroke="#8a8a8a"/>
+            <text x="400" y="94" fill="#efefef" text-anchor="middle">PL · Fabric</text>
+            <text x="400" y="114" fill="#8a8a8a" text-anchor="middle" font-size="11">고속 처리 영역</text></g>
+          <g class="blk" data-g="impl"><rect x="310" y="132" width="180" height="44" rx="10" fill="#14200f" stroke="#7fee64"/><text x="400" y="159" fill="#efefef" text-anchor="middle">I/F Controllers</text></g>
+          <g class="blk" data-g="impl"><rect x="310" y="186" width="180" height="44" rx="10" fill="#14200f" stroke="#7fee64"/><text x="400" y="213" fill="#efefef" text-anchor="middle">Control Logic</text></g>
+          <g class="blk" data-g="other"><rect x="310" y="240" width="180" height="44" rx="10" fill="none" stroke="#5c5c5c" stroke-dasharray="3 3"/><text x="400" y="267" fill="#8a8a8a" text-anchor="middle">Signal Processing</text></g>
+          <g class="blk" data-g="cfg"><rect x="310" y="294" width="180" height="30" rx="8" fill="none" stroke="#8a8a8a"/><text x="400" y="314" fill="#efefef" text-anchor="middle" font-size="11">CDC IP (FIFO/Sync)</text></g>
+          <g class="blk" data-g="cfg"><rect x="570" y="64" width="220" height="270" rx="14" fill="#1d1d1d" stroke="#8a8a8a"/>
+            <text x="680" y="94" fill="#efefef" text-anchor="middle">PS · ARM</text>
+            <text x="680" y="114" fill="#8a8a8a" text-anchor="middle" font-size="11">저속 시스템 제어 영역</text>
+            <rect x="590" y="160" width="180" height="44" rx="10" fill="none" stroke="#3a3a3a"/><text x="680" y="187" fill="#efefef" text-anchor="middle">System Control</text>
+            <rect x="590" y="220" width="180" height="44" rx="10" fill="none" stroke="#3a3a3a"/><text x="680" y="247" fill="#efefef" text-anchor="middle">Register Access</text></g>
+          <g class="blk" data-g="cfg"><path d="M510 200 H570" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#ar)"/><path d="M570 230 H510" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#ar)"/><text x="540" y="186" fill="#8a8a8a" text-anchor="middle" font-size="11">AXI</text></g>
+          <g stroke="#5c5c5c" stroke-width="1.2" fill="none" marker-end="url(#ar)">
+            <path d="M190 71 H240 V154 H308"/><path d="M190 139 H308"/><path d="M190 207 H240 V160"/><path d="M190 275 H250 V208 H308"/>
+            <path d="M790 210 H860"/>
+          </g>
+          <text x="870" y="28" fill="#5c5c5c" font-size="11">CONTROL / OBSERVATION</text>
+          <g class="blk" data-g="impl"><rect x="870" y="160" width="190" height="100" rx="12" fill="#14200f" stroke="#7fee64"/><text x="965" y="200" fill="#efefef" text-anchor="middle">Status Register</text><text x="965" y="222" fill="#8a8a8a" text-anchor="middle" font-size="11">상태 관찰 · 제어</text></g>
+        </g>
+      </svg>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 INTERFACE -->
+<section id="interface">
+  <div class="wrap">
+    <div class="head"><h2>Peripheral communication.</h2><p class="sub">인터페이스마다 개발 목적 → 구현 범위 → 확인 방법을 한 묶음으로 정리했습니다.</p></div>
+    <div class="grid g4">
+      <div class="card"><h3>SPI</h3><p>주변장치 레지스터 제어 및 동작 확인</p></div>
+      <div class="card"><h3>UART</h3><p>데이터 송수신 인터페이스 구현 및 테스트벤치 검증</p></div>
+      <div class="card"><h3>ADC Control</h3><p>주변장치 제어 로직 구현 및 시스템 연동</p></div>
+      <div class="card"><h3>DAC Control</h3><p>주변장치 제어 로직 구현 및 동작 검증</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 CONTROL LOGIC -->
+<section id="control">
+  <div class="wrap">
+    <div class="head"><h2>From requirements to RTL.</h2><p class="sub">다중 입력 조건을 진리표 기반 규칙으로 정의하고 하나의 case 구문으로 통합했습니다.</p></div>
+    <div class="grid g2">
+      <div class="card"><span class="big" style="font-size:72px">21</span><span class="d">진리표 조건 행 · 무관 조건 X 포함<br>전체 조합 수나 시험 통과 수가 아님</span></div>
+      <div class="card" style="padding:12px"><pre class="code"><s>// 공개용 재구성 예시 — 실제 신호명·조건값 아님</s>
+<em>wire</em> [N-1:0] case_key = {in_a, in_b, in_c, ...};
+
+<em>always</em> @(<em>posedge</em> clk) <em>begin</em>
+  <em>casez</em> (case_key)
+    'b1?0... : out_ctrl &lt;= MODE_A;
+    'b01?... : out_ctrl &lt;= MODE_B;
+    <s>// ... 진리표 행 기준 규칙</s>
+    <em>default</em> : out_ctrl &lt;= SAFE;
+  <em>endcase</em>
+<em>end</em></pre></div>
+    </div>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card"><h3>Problem</h3><p>복수의 입력 조건에 따라 시스템의 출력 상태를 일관되게 제어해야 하며, 각 조건의 기대 동작을 검증할 수 있는 기준이 필요했습니다.</p></div>
+      <div class="card"><h3>Implementation</h3><p>다중 입력 조건을 하나의 case_key로 구성하고 case 구문으로 제어 규칙을 통합했습니다. 진리표를 기반으로 조건별 출력 및 데이터 경로의 활성화 규칙을 정의했습니다.</p></div>
+      <div class="card"><h3>Verification</h3><p>조건별 기대 출력과 실제 동작을 비교할 수 있도록 시험 항목을 구성하고 상태 관찰 기능을 활용했습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 TIMING & SIM -->
+<section id="sim">
+  <div class="wrap">
+    <div class="head"><h2>Timing &amp; simulation.</h2><p class="sub">Stimulus → Observation → Validation. 입력 조건을 주고 파형을 관찰해 기대 동작과 비교합니다.</p></div>
+    <div class="panel">
+      <div class="ptop">
+        <div class="seg" role="tablist">
+          <button role="tab" data-w="spi" class="on" aria-selected="true">TB_SPI_CORE</button>
+          <button role="tab" data-w="rx" aria-selected="false">TB_UART_RX</button>
+          <button role="tab" data-w="tx" aria-selected="false">UART TX</button>
+        </div>
+        <span class="label">개념 예시 · 실제 프로젝트 파형 아님</span>
+      </div>
+      <svg id="wave" viewBox="0 0 1080 230" role="img" aria-label="인터페이스 파형 개념 예시"></svg>
+      <div class="cursor-ctl"><label for="cur">Observation T</label><input id="cur" type="range" min="0" max="7" step="1" value="0"><span id="curv" style="min-width:40px;color:var(--text)">T = 0</span></div>
+      <div class="obs">
+        <div><b>Input</b><span id="o-in"></span></div>
+        <div><b>Observed Signal</b><span id="o-sig"></span></div>
+        <div><b>Expected Behavior</b><span id="o-exp"></span></div>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card"><h3>SPI</h3><p><span class="mono">TB_SPI_CORE</span> · 테스트벤치 작성, 공개용 파형 정리 예정</p></div>
+      <div class="card"><h3>UART RX</h3><p><span class="mono">TB_UART_RX</span> · 테스트벤치 작성, 공개용 파형 정리 예정</p></div>
+      <div class="card"><h3>UART TX</h3><p>송신 테스트벤치 · 테스트벤치 작성, 공개용 파형 정리 예정</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 CDC -->
+<section id="cdc">
+  <div class="wrap">
+    <div class="head"><h2>Clock domain crossing.</h2><p class="sub">서로 다른 클럭 영역의 모듈을 CDC IP로 연동했습니다.</p></div>
+    <div class="panel">
+      <div class="ptop"><span></span><span class="label">개념도 · 실제 주파수/연결 아님</span></div>
+      <svg viewBox="0 0 1080 240" role="img" aria-label="CDC 개념도">
+        <g font-family="Geist Mono, monospace" font-size="13">
+          <path d="M40 40 h25 v-20 h25 v20 h25 v-20 h25 v20 h25 v-20 h25 v20 h25 v-20 h25 v20 h25 v-20 h25 v20" fill="none" stroke="#8a8a8a" stroke-width="1.4"/>
+          <text x="40" y="66" fill="#5c5c5c" font-size="11">CLK_A</text>
+          <path d="M740 40 h40 v-20 h40 v20 h40 v-20 h40 v20 h40 v-20 h40 v20 h40 v-20" fill="none" stroke="#8a8a8a" stroke-width="1.4"/>
+          <text x="740" y="66" fill="#5c5c5c" font-size="11">CLK_B</text>
+          <rect x="40" y="90" width="300" height="120" rx="16" fill="#1d1d1d"/>
+          <text x="190" y="144" fill="#efefef" text-anchor="middle">Clock Domain A</text><text x="190" y="166" fill="#8a8a8a" text-anchor="middle" font-size="11">Source Logic</text>
+          <rect x="420" y="80" width="240" height="140" rx="16" fill="#14200f" stroke="#7fee64"/>
+          <text x="540" y="134" fill="#efefef" text-anchor="middle">CDC IP</text><text x="540" y="156" fill="#8a8a8a" text-anchor="middle" font-size="11">FIFO / Synchronizer</text><text x="540" y="192" fill="#5c5c5c" text-anchor="middle" font-size="11">설정 · 연결 · 동작 확인</text>
+          <rect x="740" y="90" width="300" height="120" rx="16" fill="#1d1d1d"/>
+          <text x="890" y="144" fill="#efefef" text-anchor="middle">Clock Domain B</text><text x="890" y="166" fill="#8a8a8a" text-anchor="middle" font-size="11">Target Logic</text>
+          <path d="M340 150 H418 M660 150 H738" stroke="#5c5c5c" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card"><h3>Challenge</h3><p>서로 다른 클럭 영역에서 동작하는 모듈 간의 데이터 및 제어 정보 연동이 필요했습니다.</p></div>
+      <div class="card"><h3>Implementation</h3><p>FIFO 및 동기화 IP 인스턴스를 활용해 클럭 도메인 간 연동을 진행했습니다.</p></div>
+      <div class="card"><h3>My Contribution</h3><p>CDC 관련 IP의 설정과 연결, 시스템 내 적용 및 동작 확인을 수행했습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 DEBUG -->
+<section id="debug">
+  <div class="wrap">
+    <div class="head"><h2>Register-based debugging.</h2><p class="sub">상태 레지스터로 입력 조건과 제어 상태를 관찰하고, ICD·진리표 기준으로 기대 상태와 실제 동작을 비교했습니다. 반복적인 bitstream 재생성 부담을 줄이는 방향으로 디버깅 환경을 만들었습니다.</p></div>
+    <div class="panel">
+      <div class="ptop"><span style="font-size:14px">State Monitoring Dashboard</span><span class="label">Mock UI · 가상 값</span></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr 2fr">
+        <div class="card" style="background:var(--bg);min-height:0"><span class="label">INPUT CONDITIONS</span><div><div class="led">Input A <i class="h"></i></div><div class="led">Input B <i></i></div><div class="led">Input C <i class="h"></i></div></div></div>
+        <div class="card" style="background:var(--bg);min-height:0"><span class="label">CURRENT STATE</span><div><span class="big" style="font-size:30px">STATE_A</span><p style="margin-top:6px">case_key 매칭 결과</p></div></div>
+        <div class="card" style="background:var(--bg);min-height:0"><span class="label">REGISTER OBSERVATION</span>
+          <table><thead><tr><th>Signal</th><th>Expected</th><th>Observed</th><th>Result</th></tr></thead>
+          <tbody class="mono" style="font-size:13px"><tr><td>out_ctrl</td><td>MODE_A</td><td>MODE_A</td><td style="color:var(--text)">PASS</td></tr><tr><td>path_en</td><td>1</td><td>1</td><td style="color:var(--text)">PASS</td></tr></tbody></table></div>
+      </div>
+    </div>
+    <div class="grid g4" style="margin-top:12px">
+      <div class="card"><h3>내부 동작 확인</h3><p>입력 조건 및 case 상태 관찰 기능 구성</p></div>
+      <div class="card"><h3>기대 vs 실제</h3><p>ICD 및 진리표 기반 검증</p></div>
+      <div class="card"><h3>반복 디버깅 부담</h3><p>레지스터 기반 제어 및 상태 확인 활용</p></div>
+      <div class="card"><h3>문제 지점 분석</h3><p>외부 입출력 및 모사 신호 활용</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pager"><div class="wrap">
+  <a class="card" href="uav-sjs.html" style="min-height:200px"><span class="label">Next · Selected Project 02</span><div><h3 style="font-size:26px">UAV_SJS</h3><p style="margin-top:6px">Hardware Testing &amp; System Verification</p></div><span class="go">Open →</span></a>
+</div></section>
+
+
+</div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Choi Jong Seop</h4><p>FPGA / SoC System Engineering.<br>하드웨어와 소프트웨어의 경계를 연결하고 검증합니다.</p></div>
+      <div><h4>Projects</h4><ul><li><a href="rp-wqc.html">RP_WQC</a></li><li><a href="uav-sjs.html">UAV_SJS</a></li><li><a href="block3-trb-sc.html">BLOCK3_TRB_SC</a></li><li><a href="mojave-stol.html">MOJAVE_STOL</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="about.html">Profile</a></li><li><a href="about.html#certificates">Certificates</a></li><li><a href="about.html#training">Training</a></li><li><a href="about.html#expertise">Expertise</a></li><li><a href="about.html#timeline">Timeline</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="index.html">Home</a></li><li><a href="notes.html">Notes</a></li></ul></div>
+    </div>
+    <div class="legal">© 2027 Choi Jong Seop</div>
+  </div>
+</footer>
+<script>
+// 06: role highlight
+const diag=document.getElementById('archDiag');
+diag.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  const on=!b.classList.contains('on');
+  diag.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));
+  diag.classList.toggle('dim',on);
+  diag.querySelectorAll('.blk').forEach(g=>g.classList.toggle('hl',on&&g.dataset.g===b.dataset.hl));
+  if(on)b.classList.add('on');
+}));
+
+// 09: concept waveforms (generic protocol behaviour, not project data)
+const W={
+  spi:{rows:[['CS_N',[1,0,0,0,0,0,0,0]],['SCLK','clk'],['MOSI',[0,1,0,1,1,0,0,1]],['MISO',[0,0,1,1,0,1,0,0]]],
+    obs:['CS_N assert, 첫 SCLK 에지 대기','MOSI bit 7 출력','SCLK 상승 에지에서 샘플','bit 5 시프트','bit 4 시프트','bit 3 시프트','bit 2 시프트','마지막 bit 후 CS_N 해제 준비'],
+    sig:['CS_N = 0','MOSI','SCLK ↑ / MISO','MOSI · MISO','MOSI · MISO','MOSI · MISO','MOSI · MISO','CS_N'],
+    exp:['전송 시작 상태 진입','데이터 MSB 정렬','송수신 비트 동시 이동','시프트 레지스터 갱신','시프트 레지스터 갱신','시프트 레지스터 갱신','시프트 레지스터 갱신','8bit 수신 완료 플래그']},
+  rx:{rows:[['RX',[1,0,1,0,1,1,0,1]],['BAUD_TICK','clk'],['RX_BIT',[0,0,1,0,1,1,0,1]],['RX_VALID',[0,0,0,0,0,0,0,1]]],
+    obs:['Idle(High) 유지','Start bit(Low) 감지','비트 중앙 샘플링','데이터 비트 수신','데이터 비트 수신','데이터 비트 수신','데이터 비트 수신','Stop bit 확인'],
+    sig:['RX','RX ↓','BAUD_TICK','RX_BIT','RX_BIT','RX_BIT','RX_BIT','RX_VALID'],
+    exp:['수신 대기','수신 상태 진입','오버샘플 중앙에서 판정','시프트 레지스터 갱신','시프트 레지스터 갱신','시프트 레지스터 갱신','시프트 레지스터 갱신','바이트 유효 펄스 출력']},
+  tx:{rows:[['TX_START',[1,0,0,0,0,0,0,0]],['BAUD_TICK','clk'],['TX',[1,0,1,1,0,0,1,1]],['TX_BUSY',[0,1,1,1,1,1,1,0]]],
+    obs:['송신 요청 입력','Start bit 출력','데이터 bit 0','데이터 bit 1','데이터 bit 2','데이터 bit 3','Stop bit 출력','송신 완료'],
+    sig:['TX_START','TX ↓','TX','TX','TX','TX','TX ↑','TX_BUSY ↓'],
+    exp:['데이터 래치','라인 Low 전환','BAUD_TICK마다 1bit','BAUD_TICK마다 1bit','BAUD_TICK마다 1bit','BAUD_TICK마다 1bit','라인 High 복귀','다음 요청 수신 가능']}
+};
+let cur='spi';
+const svg=document.getElementById('wave'),X0=130,DX=118,H=22,RH=52;
+function draw(){
+  const t=+document.getElementById('cur').value,w=W[cur];
+  let s='<g font-family="Geist Mono, monospace" font-size="12">';
+  for(let i=0;i<=8;i++)s+=`<line x1="${X0+i*DX}" y1="6" x2="${X0+i*DX}" y2="${w.rows.length*RH+6}" stroke="#222"/>`;
+  w.rows.forEach(([name,v],r)=>{
+    const y=20+r*RH;
+    s+=`<text x="0" y="${y+H/2+4}" fill="#8a8a8a">${name}</text>`;
+    let d='';
+    if(v==='clk'){for(let i=0;i<8;i++){const x=X0+i*DX;d+=`${i?'L':'M'}${x} ${y+H} L${x} ${y} L${x+DX/2} ${y} L${x+DX/2} ${y+H} L${x+DX} ${y+H}`}}
+    else{v.forEach((b,i)=>{const x=X0+i*DX,yy=b?y:y+H;d+=i?`L${x} ${yy} L${x+DX} ${yy}`:`M${x} ${yy} L${x+DX} ${yy}`})}
+    s+=`<path d="${d}" fill="none" stroke="${v==='clk'?'#5d625b':'#7fee64'}" stroke-width="1.5"/>`;
+  });
+  const cx=X0+t*DX+DX/2;
+  s+=`<rect x="${cx-DX/2}" y="4" width="${DX}" height="${w.rows.length*RH+4}" fill="#fff" opacity=".04"/><line x1="${cx}" y1="4" x2="${cx}" y2="${w.rows.length*RH+8}" stroke="#efefef" stroke-dasharray="3 4"/><text x="${cx}" y="${w.rows.length*RH+24}" fill="#efefef" text-anchor="middle">T${t}</text></g>`;
+  svg.innerHTML=s;
+  document.getElementById('curv').textContent='T = '+t;
+  document.getElementById('o-in').textContent=w.obs[t];
+  document.getElementById('o-sig').textContent=w.sig[t];
+  document.getElementById('o-exp').textContent=w.exp[t];
+}
+document.getElementById('cur').addEventListener('input',draw);
+document.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-w]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+  cur=b.dataset.w;draw();
+}));
+draw();
+</script>
+<script src="site.js"></script>
+</body>
+</html>

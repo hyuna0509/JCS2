@@ -39,3 +39,20 @@ if (term) {
     tick();
   }
 }
+
+// split thumbnail code into per-char spans so the hover color sweep can stagger
+document.querySelectorAll('.tcode').forEach(pre => {
+  let i = 0;
+  const w = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT), nodes = [];
+  while (w.nextNode()) if (!w.currentNode.parentNode.classList.contains('tcur')) nodes.push(w.currentNode);
+  nodes.forEach(t => {
+    const frag = document.createDocumentFragment();
+    for (const ch of t.data) {
+      if (ch === '\n' || ch === ' ') { frag.append(ch); continue; }
+      const sp = document.createElement('span');
+      sp.className = 'c'; sp.style.setProperty('--i', i++); sp.textContent = ch;
+      frag.append(sp);
+    }
+    t.replaceWith(frag);
+  });
+});

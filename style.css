@@ -214,3 +214,16 @@ ul.checks li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute
 ul.checks li:last-child{border:0}
 ul.checks li::before{content:"[ ] ";font-family:var(--mono);color:var(--dim)}
 @media (max-width:900px){.flowrow{flex-direction:column}.flowrow i{transform:rotate(90deg)}}
+
+/* code-terminal thumbnails: dim at rest, syntax colors sweep in on hover */
+.tterm{width:92%;max-width:420px;background:rgba(11,13,11,.94);border:1px solid var(--line2);border-radius:8px;padding:10px 12px;transition:border-color .2s,box-shadow .2s}
+.tcode{margin:0;font:400 9.5px/1.6 var(--mono);color:#e3e5e1;white-space:pre;overflow:hidden;text-align:left}
+.tcode i{font-style:normal}
+.tcode .k{color:#ad75f7}.tcode .f{color:#7fee64}.tcode .s{color:#fb7455}.tcode .n{color:#56d8ff}.tcode .m{color:#6b7069}
+.tcode .c{color:#e3e5e1;opacity:.22;transition:opacity .15s,color .15s}
+.tcur{color:var(--lime);opacity:0}
+a.card:hover .tterm,a.card:focus-visible .tterm{border-color:rgba(127,238,100,.45);box-shadow:0 0 0 4px rgba(127,238,100,.06)}
+a.card:hover .tcode .c,a.card:focus-visible .tcode .c{opacity:1;color:inherit;transition-delay:calc(var(--i) * 4ms)}
+a.card:hover .tcur,a.card:focus-visible .tcur{opacity:1;animation:blink 1s steps(1) infinite}
+@media (hover:none){.tcode .c{opacity:1;color:inherit}}
+@media (prefers-reduced-motion:reduce){a.card:hover .tcode .c{transition-delay:0s}a.card:hover .tcur{animation:none}}

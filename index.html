@@ -54,62 +54,54 @@
 <div class="main">
 
 <section id="work">
-  <div class="head"><div class="kicker">3 Years · 4 Projects · MPSoC</div><h2 data-nav="Overview">Projects that connect hardware, logic and systems</h2><p class="sub">프로젝트를 선택하면 상세 페이지로 이동합니다.</p></div>
-</section>
-
-<section id="rp-wqc" style="padding-top:24px">
-  <div class="kicker">Selected Project 01 · 2025.04 – 진행 중</div>
-  <h3 data-nav="RP_WQC" style="font-size:24px">RP_WQC — FPGA-based Interface &amp; Control System</h3>
-  <p class="sub">FPGA/MPSoC 환경에서 주변장치와 프로세서 간의 인터페이스를 구축하고, 다양한 시스템 입력 조건에 따라 제어 로직이 동작하도록 구현한 프로젝트입니다.</p>
-  <div class="code" style="margin-top:24px"><span class="p">$</span> project --info rp_wqc
-<b>platform </b>  Zynq UltraScale+ MPSoC
-<b>tool     </b>  Vivado 2019.2.1
-<b>interface</b>  SPI / UART / ADC / DAC
-<b>verify   </b>  testbench · status register
-<b>scope    </b>  MPSoC 설정 · PS–PL 연동 · RTL 제어 로직 · 시험 문서</div>
-  <div class="trio">
-    <div><h3>System integration</h3><p>회로도 기반 MPSoC 설정, PS–PL 역할 분담 및 연동</p></div>
-    <div><h3>Interface &amp; control</h3><p>SPI·UART·ADC·DAC 제어, 진리표 기반 case 제어 로직</p></div>
-    <div><h3>Verification</h3><p>테스트벤치, CDC IP 연동, 상태 레지스터 기반 디버깅</p></div>
+  <div class="head"><div class="kicker">3 Years · 4 Projects · MPSoC</div><h2 data-nav="Selected work">Projects that connect hardware, logic and systems</h2><p class="sub">카드를 선택하면 프로젝트별 상세 페이지로 이동합니다.</p></div>
+  <div class="grid g3">
+      <a class="card has-thumb" href="rp-wqc.html">
+        <div class="thumb"><svg viewBox="0 0 48 48" fill="none" stroke-width="1.6"><rect x="13" y="13" width="22" height="22" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M19 7v6M24 7v6M29 7v6M19 35v6M24 35v6M29 35v6M7 19h6M7 24h6M7 29h6M35 19h6M35 24h6M35 29h6"/></svg></div>
+        <span class="label">Selected Project 01 · 2025.04 – 진행 중</span>
+        <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open rp_wqc</div><h3 style="font-size:22px;letter-spacing:-.01em">RP_WQC</h3><p style="margin-top:6px">FPGA-based Interface &amp; Control System. MPSoC 설정, PS–PL 연동, SPI·UART·ADC·DAC 인터페이스, 제어 로직, 시뮬레이션, CDC, 레지스터 기반 디버깅.</p></div>
+        <span class="go">Case study →</span></a>
+      <a class="card has-thumb" href="uav-sjs.html">
+        <div class="thumb"><svg viewBox="0 0 48 48" fill="none" stroke-width="1.6"><rect x="5" y="9" width="38" height="26" rx="3"/><path d="M10 26c4-12 7 6 11-4s7 8 10 0 6-2 6-2M18 41h12M24 35v6"/></svg></div>
+        <span class="label">Selected Project 02 · 2024.04 – 2026.01</span>
+        <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open uav_sjs</div><h3 style="font-size:22px;letter-spacing:-.01em">UAV_SJS</h3><p style="margin-top:6px">Hardware Testing &amp; System Verification. 계측, 환경시험, 시험 문서.</p></div>
+        <span class="go">Open →</span></a>
+      <a class="card has-thumb" href="block3-trb-sc.html">
+        <div class="thumb"><svg viewBox="0 0 48 48" fill="none" stroke-width="1.6"><rect x="4" y="18" width="12" height="12" rx="2"/><rect x="32" y="8" width="12" height="12" rx="2"/><rect x="32" y="28" width="12" height="12" rx="2"/><path d="M16 24h8v-10h8M24 24v10h8"/></svg></div>
+        <span class="label">Additional Project 01 · 2026.01 – 2026.05</span>
+        <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open block3_trb_sc</div><h3 style="font-size:22px;letter-spacing:-.01em">BLOCK3_TRB_SC</h3><p style="margin-top:6px">Test Equipment Architecture Analysis. 시험장비 구조 및 데이터 흐름 분석.</p></div>
+        <span class="go">Open →</span></a>
+      <a class="card has-thumb" href="mojave-stol.html">
+        <div class="thumb"><svg viewBox="0 0 48 48" fill="none" stroke-width="1.6"><rect x="4" y="12" width="16" height="24" rx="2"/><rect x="28" y="12" width="16" height="24" rx="2"/><path d="M20 20h8M20 28h8"/><circle cx="12" cy="20" r="2"/><circle cx="36" cy="28" r="2"/></svg></div>
+        <span class="label">Additional Project 02 · 2026.06 – 진행 중</span>
+        <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ open mojave_stol</div><h3 style="font-size:22px;letter-spacing:-.01em">MOJAVE_STOL</h3><p style="margin-top:6px">Multi-board Integration &amp; Bring-up. 제어보드 연동 및 Bring-up.</p></div>
+        <span class="go">Open →</span></a>
+      <a class="card has-thumb" href="about.html">
+        <div class="thumb"><svg viewBox="0 0 48 48" fill="none" stroke-width="1.6"><circle cx="24" cy="17" r="8"/><path d="M9 41c2-9 8-13 15-13s13 4 15 13"/></svg></div>
+        <span class="label">About</span>
+        <div><div class="mono" style="font-size:12px;color:var(--lime);margin-bottom:6px">$ whoami</div><h3 style="font-size:22px;letter-spacing:-.01em">Profile &amp; Expertise</h3><p style="margin-top:6px">자기소개, 자격사항, 연수활동, 기술 역량, 경력 타임라인.</p></div>
+        <span class="go">Open →</span></a>
+      <div class="card has-thumb tbc" aria-label="준비 중인 카드">
+        <div class="thumb"><span class="mono">_</span></div>
+        <span class="label">Coming soon</span>
+        <div><div class="mono" style="font-size:12px;color:var(--dim);margin-bottom:6px">$ git pull</div><h3 style="font-size:22px;letter-spacing:-.01em">To be continued</h3><p style="margin-top:6px">다음 프로젝트를 준비하고 있습니다.</p></div>
+      </div>
+      <div class="card has-thumb tbc" aria-label="준비 중인 카드">
+        <div class="thumb"><span class="mono">_</span></div>
+        <span class="label">Coming soon</span>
+        <div><div class="mono" style="font-size:12px;color:var(--dim);margin-bottom:6px">$ git pull</div><h3 style="font-size:22px;letter-spacing:-.01em">To be continued</h3><p style="margin-top:6px">다음 프로젝트를 준비하고 있습니다.</p></div>
+      </div>
+      <div class="card has-thumb tbc" aria-label="준비 중인 카드">
+        <div class="thumb"><span class="mono">_</span></div>
+        <span class="label">Coming soon</span>
+        <div><div class="mono" style="font-size:12px;color:var(--dim);margin-bottom:6px">$ git pull</div><h3 style="font-size:22px;letter-spacing:-.01em">To be continued</h3><p style="margin-top:6px">다음 프로젝트를 준비하고 있습니다.</p></div>
+      </div>
+      <div class="card has-thumb tbc" aria-label="준비 중인 카드">
+        <div class="thumb"><span class="mono">_</span></div>
+        <span class="label">Coming soon</span>
+        <div><div class="mono" style="font-size:12px;color:var(--dim);margin-bottom:6px">$ git pull</div><h3 style="font-size:22px;letter-spacing:-.01em">To be continued</h3><p style="margin-top:6px">다음 프로젝트를 준비하고 있습니다.</p></div>
+      </div>
   </div>
-  <a class="btn" href="rp-wqc.html">Case study</a>
-</section>
-
-<section id="uav-sjs">
-  <div class="kicker">Selected Project 02 · 2024.04 – 2026.01</div>
-  <h3 data-nav="UAV_SJS" style="font-size:24px">UAV_SJS — Hardware Testing &amp; System Verification</h3>
-  <p class="sub">방산용 전자장비의 조립 및 운용, 계측기를 활용한 신호 측정, 다양한 시험 환경에서의 장비 기능 검증을 수행했습니다.</p>
-  <div class="code" style="margin-top:24px"><span class="p">$</span> project --info uav_sjs
-<b>measure </b>  oscilloscope · spectrum analyzer
-<b>test    </b>  environmental chamber
-<b>docs    </b>  시험절차서 · 시험성적서</div>
-  <div class="trio">
-    <div><h3>Measurement</h3><p>계측기를 활용한 신호 측정 및 결과 분석</p></div>
-    <div><h3>Environmental test</h3><p>챔버 및 환경시험에서의 장비 기능 검증</p></div>
-    <div><h3>Re-test loop</h3><p>문제 확인 → 원인 검토 → 조치 → 재시험 → 판단</p></div>
-  </div>
-  <a class="btn" href="uav-sjs.html">Learn more</a>
-</section>
-
-<section id="block3">
-  <div class="kicker">Additional Project 01 · 2026.01 – 2026.05</div>
-  <h3 data-nav="BLOCK3_TRB_SC" style="font-size:24px">BLOCK3_TRB_SC — Test Equipment Architecture Analysis</h3>
-  <p class="sub">시험장비 내부 구조와 데이터 흐름을 분석하고 자료로 정리했습니다.</p>
-  <div class="code" style="margin-top:24px"><span class="p">$</span> project --info block3_trb_sc
-<b>analysis</b>  UART 데이터 흐름 · BRAM 저장 경로
-<b>        </b>  프레임 처리 구조 · 타이밍 관련 구조</div>
-  <div style="margin-top:24px"><a class="btn" href="block3-trb-sc.html">Learn more</a></div>
-</section>
-
-<section id="mojave">
-  <div class="kicker">Additional Project 02 · 2026.06 – 진행 중</div>
-  <h3 data-nav="MOJAVE_STOL" style="font-size:24px">MOJAVE_STOL — Multi-board Integration &amp; Bring-up</h3>
-  <p class="sub">다중 보드 연동 구조를 분석하고, MPSoC 설정 및 프로젝트 재현, 초기 Bring-up과 사용 절차 문서화를 진행하고 있습니다.</p>
-  <div class="code" style="margin-top:24px"><span class="p">$</span> project --info mojave_stol
-<b>integrate</b>  다중 보드 연동 구조 분석
-<b>configure</b>  MPSoC 설정 및 프로젝트 재현
-<b>bring-up </b>  초기 설정 및 동작 확인 · 절차 문서화</div>
-  <div style="margin-top:24px"><a class="btn" href="mojave-stol.html">Learn more</a></div>
 </section>
 
 <section id="approach">
@@ -122,8 +114,7 @@
 </section>
 
 <section id="more">
-  <div class="grid g2">
-    <a class="card" href="about.html"><span class="label">About</span><div><h3>Profile, certificates &amp; training</h3><p>자기소개, 자격사항, 연수활동, 기술 역량, 경력 타임라인.</p></div><span class="go">Open →</span></a>
+  <div class="grid">
     <a class="card" href="notes.html"><span class="label">Notes</span><div><h3 data-nav="Notes">Notes on this portfolio</h3><p>도식·파형·수치는 개념 예시이며, 담당 범위와 표기 기준을 정리했습니다.</p></div><span class="go">Open →</span></a>
   </div>
 </section>

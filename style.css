@@ -178,3 +178,20 @@ footer .legal{margin-top:40px;color:var(--dim);font-size:12px;font-family:var(--
   .tl-row,.axis{grid-template-columns:1fr} .axis div:first-child{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}}
+
+/* thumbnail cards on home */
+a.card.has-thumb{padding:10px 10px 20px;gap:16px;justify-content:flex-start}
+a.card.has-thumb>div:not(.thumb),a.card.has-thumb>.go,a.card.has-thumb>.label{padding:0 12px}
+a.card.has-thumb>.go{margin-top:auto}
+a.card.has-thumb:hover .thumb{border-color:rgba(127,238,100,.35)}
+.thumb{transition:border-color .15s}
+.wide .thumb{aspect-ratio:21/7}
+.wide .thumb svg{width:10%}
+
+/* placeholder cards in the 3x3 grid */
+.card.tbc{background:transparent;border-style:dashed;padding:10px 10px 20px;gap:16px;justify-content:flex-start}
+.card.tbc>div:not(.thumb),.card.tbc>.label{padding:0 12px}
+.card.tbc .thumb{background-image:none;background-color:transparent;border-style:dashed}
+.card.tbc .thumb span{font-size:28px;color:var(--dim);animation:blink 1.2s steps(1) infinite}
+.card.tbc h3{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.card.tbc .thumb span{animation:none}}

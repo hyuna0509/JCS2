@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
-<link href="style.css?v=202612081823" rel="stylesheet">
+<link href="style.css?v=202612081837" rel="stylesheet">
 </head>
 <body>
 
@@ -58,6 +58,7 @@
     <div class="panel" id="sysDiag">
       <div class="ptop">
         <div class="seg" role="group" aria-label="담당 영역 강조">
+          <button data-hl="all" class="on" aria-pressed="true">전체</button>
           <button data-hl="impl">직접 구현</button>
           <button data-hl="cfg">시스템 설정·연동</button>
           <button data-hl="other">주변 보드</button>
@@ -83,6 +84,7 @@
     <div class="panel" id="archDiag">
       <div class="ptop">
         <div class="seg" role="group" aria-label="담당 영역 강조">
+          <button data-hl="all" class="on" aria-pressed="true">전체</button>
           <button data-hl="cfg">시스템 설정·연동</button>
           <button data-hl="impl">직접 구현</button>
           <button data-hl="other">타 팀 담당</button>
@@ -269,13 +271,15 @@
 <script>
 // 06: role highlight
 ['archDiag','sysDiag'].forEach(id=>{const diag=document.getElementById(id);
-diag.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
-  const on=!b.classList.contains('on');
-  diag.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));
-  diag.classList.toggle('dim',on);
-  diag.querySelectorAll('.blk').forEach(g=>g.classList.toggle('hl',on&&g.dataset.g===b.dataset.hl));
-  if(on)b.classList.add('on');
-}));});
+const btns=[...diag.querySelectorAll('.seg button')];
+// 'all' shows everything; a role highlights its blocks; clicking the active role again returns to 'all'
+const set=k=>{
+  btns.forEach(x=>{const on=x.dataset.hl===k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+  diag.classList.toggle('dim',k!=='all');
+  diag.querySelectorAll('.blk').forEach(g=>g.classList.toggle('hl',k!=='all'&&g.dataset.g===k));
+};
+btns.forEach(b=>b.addEventListener('click',()=>set(b.classList.contains('on')&&b.dataset.hl!=='all'?'all':b.dataset.hl)));
+});
 
 // 09: concept waveforms (generic protocol behaviour, not project data)
 const W={
@@ -336,6 +340,6 @@ fsModal.addEventListener('close',fsRestore);
 document.getElementById('fsClose').addEventListener('click',()=>{fsRestore();fsModal.close();});
 fsModal.addEventListener('click',e=>{if(e.target===fsModal){fsRestore();fsModal.close();}});
 </script>
-<script src="site.js?v=202612081823"></script>
+<script src="site.js?v=202612081837"></script>
 </body>
 </html>

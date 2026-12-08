@@ -302,5 +302,7 @@ a.card:hover .fifo b{border-color:rgba(127,238,100,.5)}
 .fs-modal::backdrop{background:rgba(0,0,0,.7)}
 .fs-modal[open]{display:flex;flex-direction:column}
 .fs-top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);font:500 13px var(--mono);color:var(--mute)}
-.fs-body{flex:1;overflow:auto;display:grid;place-items:center;padding:24px}
-.fs-body svg{width:100%;height:100%;max-height:calc(100vh - 110px)}
+.fs-body{flex:1;overflow:auto;display:flex;padding:24px}
+.fs-body>.panel{width:100%;max-width:1680px;margin:auto}
+.fs-body svg{width:100%;height:auto;max-height:calc(100vh - 200px)}
+.fs-modal .fs-btn{display:none}
